@@ -1907,7 +1907,7 @@ td.l,th.l{text-align:left}
 
       <div class="rh-wm">
         <div class="dsv-wrap rh-wm-in">
-          <div class="rh-wm-img"><img src="img/rh_8.jpg" alt="워크메이트 장비로 함께 운동하는 어르신들"></div>
+          <div class="rh-wm-img"><img src="img/rh_8.jpg?v=2" alt="워크메이트 장비로 함께 운동하는 어르신들"></div>
           <div class="rh-wm-t">
             <small class="dsv-eb lt">WALKMATE SPECIAL</small>
             <h2>워크메이트 특화 보행 훈련</h2>
@@ -1929,7 +1929,7 @@ td.l,th.l{text-align:left}
           <div><i>3</i><b>꾸준한 재활</b><p>센터 일과 속에서 정해진 시간에 반복해 이어 갑니다.</p></div>
           <div><i>4</i><b>변화 확인 · 보호자 소통</b><p>달라진 점을 살피고 보호자와 나누며 계획을 조정합니다.</p></div>
         </div>
-        <div class="rh-gal"><figure onclick="viewRh(0)"><img src="img/rh_6.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(1)"><img src="img/rh_8.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(2)"><img src="img/rh_7.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(3)"><img src="img/rh_1.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(4)"><img src="img/rh_5.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(5)"><img src="img/rh_3.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(6)"><img src="img/rh_4.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(7)"><img src="img/rh_2.jpg" alt="" loading="lazy"></figure></div>
+        <div class="rh-gal"><figure onclick="viewRh(0)"><img src="img/rh_6.jpg?v=2" alt="" loading="lazy"></figure><figure onclick="viewRh(1)"><img src="img/rh_8.jpg?v=2" alt="" loading="lazy"></figure><figure onclick="viewRh(2)"><img src="img/rh_7.jpg?v=2" alt="" loading="lazy"></figure><figure onclick="viewRh(3)"><img src="img/rh_1.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(4)"><img src="img/rh_5.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(5)"><img src="img/rh_3.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(6)"><img src="img/rh_4.jpg" alt="" loading="lazy"></figure><figure onclick="viewRh(7)"><img src="img/rh_2.jpg" alt="" loading="lazy"></figure></div>
         <p class="rh-note">※ 지점별 운영 시간과 프로그램 구성은 상담 시 자세히 안내해 드립니다.</p>
         <div class="dsv-cta"><p>어르신께 맞는 재활 프로그램이 궁금하신가요?</p><button class="hbtn fill" onclick="openCall()"><svg><use href="#i-phone"/></svg>전화 상담</button></div>
       </div>
@@ -3112,7 +3112,7 @@ document.querySelectorAll('#about-greeting .bs-body>p:not(.big-quote)').forEach(
 
 
 /* ---------- 물리치료 · 재활 ---------- */
-const RH_IMG=[['img/rh_6.jpg','밝고 아늑한 물리치료실'],['img/rh_8.jpg','워크메이트 그룹 운동'],['img/rh_7.jpg','워크메이트 보행 훈련'],['img/rh_1.jpg','물리치료실'],['img/rh_5.jpg','물리치료사의 1:1 관리'],['img/rh_3.jpg','온열 · 전기자극 물리치료'],['img/rh_4.jpg','물리치료 시간'],['img/rh_2.jpg','워크메이트 보행 훈련']];
+const RH_IMG=[['img/rh_6.jpg?v=2','밝고 아늑한 물리치료실'],['img/rh_8.jpg?v=2','워크메이트 그룹 운동'],['img/rh_7.jpg?v=2','워크메이트 보행 훈련'],['img/rh_1.jpg','물리치료실'],['img/rh_5.jpg','물리치료사의 1:1 관리'],['img/rh_3.jpg','온열 · 전기자극 물리치료'],['img/rh_4.jpg','물리치료 시간'],['img/rh_2.jpg','워크메이트 보행 훈련']];
 function viewRh(i){ const n=RH_IMG.length, p=RH_IMG[(i+n)%n]; i=(i+n)%n;
   modal(`<div class="fac-view"><img src="${p[0]}" alt="${p[1]}"><div class="fv-cap"><b>${p[1]}</b></div><div class="actions"><button class="btn light" onclick="viewRh(${i-1})">◀ 이전</button><span style="margin:auto;color:var(--muted)">${i+1} / ${n}</span><button class="btn light" onclick="viewRh(${i+1})">다음 ▶</button><button class="btn" onclick="closeModal()">닫기</button></div></div>`, true); }
 setupReveal('daycare-rehab',[['.rh-hero-t>*','left',110],['.rh-hero-img','right'],['.rh-card','up',150],['.rh-wm-img','left'],['.rh-wm-t>*','right',110],['.dsv-head','up'],['.rh-flow>div','up',140],['.rh-gal figure','zoom',90],['.dsv-cta','up']]);
