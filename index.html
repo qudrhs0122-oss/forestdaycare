@@ -1088,11 +1088,14 @@ html.a11y-dark .a11y{filter:invert(1) hue-rotate(180deg)}
 .pop-bn a{cursor:grab;touch-action:none}.pop-bn.drag a{cursor:grabbing}.pop-bn.drag{animation:none;box-shadow:0 26px 60px rgba(40,30,20,.45)}
 .pop-ft{display:flex;background:#42352B}
 .pop-ft button{flex:1;border:0;background:none;color:#F6F1E6;font:inherit;font-size:13px;padding:11px 8px;cursor:pointer}
+.pop-ft .ps{display:none}
+.pop-ft button{white-space:nowrap}
 .pop-ft button+button{border-left:1px solid rgba(255,255,255,.2)}
 .pop-ft button:hover{background:rgba(255,255,255,.1)}
 @keyframes popin{from{opacity:0;transform:translate(40px,-50%)}to{opacity:1;transform:translateY(-50%)}}
-@media (max-width:1100px){.pop-bn{right:50%;top:50%;transform:translate(50%,-50%);width:min(300px,78vw);animation:popin2 .5s ease}
- @keyframes popin2{from{opacity:0;transform:translate(50%,-46%)}to{opacity:1;transform:translate(50%,-50%)}}}
+@media (max-width:1100px){.pop-bn{right:auto;left:14px;top:auto;bottom:16px;transform:none;width:min(190px,46vw);border-radius:12px;animation:popin2 .5s ease}
+ .pop-ft button{font-size:11.5px;padding:9px 4px}.pop-ft .pl{display:none}.pop-ft .ps{display:inline}
+ @keyframes popin2{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}}}
 .bgm-fab{position:relative;width:52px;height:52px;margin:0 6px 0 0;border-radius:50%;border:0;background:#F6F1E6;color:#42352B;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;line-height:1}
 .bgm-fab svg{width:18px;height:18px}.bgm-fab span{font-size:10px;font-weight:800}
 .bgm-fab.on{background:#587B35;color:#fff}
@@ -2173,7 +2176,7 @@ td.l,th.l{text-align:left}
   </div>
   <div class="pop-bn" id="pop-bn" role="dialog" aria-label="재활 특화 프리미엄 데이케어 안내" hidden>
     <a href="#daycare-rehab" onclick="return popLink(event)" draggable="false"><img draggable="false" src="img/popup_rehab.jpg" alt="재활 특화 프리미엄 데이케어 - 일상의 회복을 설계하다. 물리치료사 상주, 맞춤형 신체활동, 인지재활 프로그램"></a>
-    <div class="pop-ft"><button onclick="popClose(1)">오늘 하루 보지 않기</button><button onclick="popClose()">닫기 ✕</button></div>
+    <div class="pop-ft"><button onclick="popClose(1)"><span class="pl">오늘 하루 보지 않기</span><span class="ps">오늘 안 보기</span></button><button onclick="popClose()">닫기 ✕</button></div>
   </div>
   <button class="bgm-fab" id="bgm-fab" onclick="bgmToggle()" aria-label="배경음악 켜기/끄기 (ESC로 끄기)" title="배경음악 (ESC로 끄기)"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="bgm-lb">음악</span><i class="bgm-eq"><b></b><b></b><b></b></i></button>
   <audio id="bgm" src="img/bgm_healing.mp3" loop preload="auto"></audio>
