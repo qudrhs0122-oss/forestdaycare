@@ -673,19 +673,19 @@ body:has(#pg-home.on) .foot3{display:none}
 .hs video.bn{background:#F6F1E6}
 .hctl{bottom:14px}
 .tiles{width:auto;grid-template-columns:repeat(8,1fr);grid-template-rows:auto}
-.tile{min-height:max(170px,calc(100vh - (100vw - 250px) * 0.4574));padding:16px 14px}
+.tile{min-height:170px;aspect-ratio:4/5;padding:16px 14px}  /* 창 높이와 상관없이 비율 고정 */
 .tile h3{font-size:clamp(17px,1.25vw,22px)}
 .tile small{font-size:12px}
 .tile .go{width:100%;margin-top:clamp(12px,2vh,24px);font-size:12.5px;padding:7px 4px}
 @media (max-width:1100px){
   .h-hero{height:auto;min-height:0}
   .tiles{grid-template-columns:repeat(4,1fr)}
-  .tile{min-height:180px}
+  .tile{min-height:180px;aspect-ratio:auto}
 }
 @media (max-width:700px){
   .h-hero{min-height:0}
   .tiles{grid-template-columns:1fr 1fr}
-  .tile{min-height:150px}
+  .tile{min-height:150px;aspect-ratio:auto}
   .hctl{bottom:4px;gap:8px}
   .hctl button.ar svg{width:22px}
 }
