@@ -1084,7 +1084,8 @@ html.a11y-dark .a11y{filter:invert(1) hue-rotate(180deg)}
 .a11y{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .pop-bn{position:fixed;right:110px;top:50%;transform:translateY(-50%);z-index:900;width:min(330px,30vw);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(40,30,20,.35);animation:popin .6s cubic-bezier(.2,.7,.2,1)}
 .pop-bn[hidden]{display:none}
-.pop-bn img{display:block;width:100%;height:auto}
+.pop-bn img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.pop-bn a{cursor:grab;touch-action:none}.pop-bn.drag a{cursor:grabbing}.pop-bn.drag{animation:none;box-shadow:0 26px 60px rgba(40,30,20,.45)}
 .pop-ft{display:flex;background:#42352B}
 .pop-ft button{flex:1;border:0;background:none;color:#F6F1E6;font:inherit;font-size:13px;padding:11px 8px;cursor:pointer}
 .pop-ft button+button{border-left:1px solid rgba(255,255,255,.2)}
@@ -2171,7 +2172,7 @@ td.l,th.l{text-align:left}
     <button class="a11y-reset" onclick="A11Y={size:0,dark:false};applyA11y()">처음 상태로</button>
   </div>
   <div class="pop-bn" id="pop-bn" role="dialog" aria-label="재활 특화 프리미엄 데이케어 안내" hidden>
-    <a href="#daycare-rehab" onclick="popClose()"><img src="img/popup_rehab.jpg" alt="재활 특화 프리미엄 데이케어 - 일상의 회복을 설계하다. 물리치료사 상주, 맞춤형 신체활동, 인지재활 프로그램"></a>
+    <a href="#daycare-rehab" onclick="return popLink(event)" draggable="false"><img draggable="false" src="img/popup_rehab.jpg" alt="재활 특화 프리미엄 데이케어 - 일상의 회복을 설계하다. 물리치료사 상주, 맞춤형 신체활동, 인지재활 프로그램"></a>
     <div class="pop-ft"><button onclick="popClose(1)">오늘 하루 보지 않기</button><button onclick="popClose()">닫기 ✕</button></div>
   </div>
   <button class="bgm-fab" id="bgm-fab" onclick="bgmToggle()" aria-label="배경음악 켜기/끄기 (ESC로 끄기)" title="배경음악 (ESC로 끄기)"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="bgm-lb">음악</span><i class="bgm-eq"><b></b><b></b><b></b></i></button>
@@ -3463,6 +3464,22 @@ function popToday(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth(
 function popShow(){ const p=document.getElementById('pop-bn'); if(!p||POP_CLOSED) return; try{ if(localStorage.getItem('sup-pop-hide')===popToday()) return; }catch(e){} setTimeout(()=>{ if(!POP_CLOSED && (location.hash===''||location.hash==='#home')) p.hidden=false; },700); }
 function popHide(){ const p=document.getElementById('pop-bn'); if(p) p.hidden=true; }
 function popClose(today){ POP_CLOSED=true; popHide(); if(today){ try{ localStorage.setItem('sup-pop-hide',popToday()); }catch(e){} } }
+
+/* 팝업 마우스·손가락으로 끌어서 옮기기 (살짝 누르기만 하면 링크 이동) */
+let POP_MOVED=false;
+function popLink(e){ if(POP_MOVED){ e.preventDefault(); POP_MOVED=false; return false; } popClose(); return true; }
+(function(){ const p=document.getElementById('pop-bn'); if(!p) return; const a=p.querySelector('a');
+  let sx=0,sy=0,ox=0,oy=0,down=false;
+  a.addEventListener('pointerdown',e=>{ if(e.button>0) return; down=true; POP_MOVED=false; const r=p.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ox=r.left; oy=r.top; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-sx, dy=e.clientY-sy;
+    if(!POP_MOVED && Math.hypot(dx,dy)<6) return;
+    if(!POP_MOVED){ POP_MOVED=true; p.classList.add('drag'); try{a.setPointerCapture(e.pointerId)}catch(_){} }
+    const w=p.offsetWidth,h=p.offsetHeight;
+    const x=Math.min(Math.max(ox+dx,-w*0.6),innerWidth-w*0.4), y=Math.min(Math.max(oy+dy,0),innerHeight-60);
+    p.style.left=x+'px'; p.style.top=y+'px'; p.style.right='auto'; p.style.transform='none'; p.style.animation='none'; e.preventDefault(); },{passive:false});
+  const up=()=>{ if(!down) return; down=false; p.classList.remove('drag'); };
+  addEventListener('pointerup',up); addEventListener('pointercancel',up);
+})();
 buildMenus(); renderSite(); renderOrg(); renderFacility(); pcBuild(); pcAuto(); dyBuild(); dyAuto(); hcpBuild(); hcpAuto(); applyA11y(); slideShow(0); route();
 if(FBA) FBA.onAuthStateChanged(u=>{ if(!u||ME) return; let want=''; try{ want=sessionStorage.getItem(KEY+'-me')||''; }catch(e){}
   const m=meFrom(u.email); if(m && want===m.id){ ME=m; CUR=m.branch==='all'?m.home:m.branch; try{INQ_PW=sessionStorage.getItem('sup-inq-pw')||INQ_PW}catch(e){} showAdmin(); } });
