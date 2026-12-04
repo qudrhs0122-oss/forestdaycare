@@ -2628,8 +2628,8 @@ function staffName(id){ return ST().find(s=>s.id===id)?.name || ''; }
    ========================================================= */
 function vSy(){
   $('#panel').innerHTML=`<div class="ph"><div><h2>송영표 관리시스템</h2><div class="sub">로그인한 계정의 송영표 · 어르신 · 직원 자료가 그대로 열립니다</div></div>
-    <a class="btn light" href="/songyeong/" target="_blank" rel="noopener">새 창으로 크게 보기</a></div>
-    <iframe id="sy-frame" src="/songyeong/" title="송영표 관리시스템" style="width:100%;height:calc(100vh - 140px);min-height:560px;border:0;border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.08)"></iframe>`;
+    <a class="btn light" href="/drive/" target="_blank" rel="noopener">새 창으로 크게 보기</a></div>
+    <iframe id="sy-frame" src="/drive/" title="송영표 관리시스템" style="width:100%;height:calc(100vh - 140px);min-height:560px;border:0;border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.08)"></iframe>`;
 }
 function vDash(){
   const d=today(), att=attending(d);
