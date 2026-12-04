@@ -1232,6 +1232,22 @@ html.a11y-dark .a11y{filter:invert(1) hue-rotate(180deg)}
 .rh-card .n{font-family:"Noto Serif KR",serif;font-size:30px;font-weight:700;color:#D8E4CC}
 .rh-card h3{margin:2px 0 10px;font-size:21px;color:#2D241C}
 .rh-card p{margin:0;color:#524C48;line-height:1.8;font-size:15.5px}
+.rh-eq{margin-bottom:100px}
+.rh-eq-lead{color:#6B625A;margin:10px 0 0;font-size:16px}
+.rh-eq-row{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.rh-eq-row.rev .rh-eq-img{order:2}
+.rh-eq-img{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px rgba(66,53,43,.14)}
+.rh-eq-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s}
+.rh-eq-img:hover img{transform:scale(1.04)}
+.rh-eq-img .dsv-tag{position:absolute;left:16px;bottom:16px}
+.rh-eq-t .n{font-family:"Noto Serif KR",serif;font-size:34px;font-weight:700;color:#D8CBB8}
+.rh-eq-t h3{margin:4px 0 14px;font-size:25px;color:#2D241C;line-height:1.4}
+.rh-eq-t p{margin:0 0 16px;color:#524C48;line-height:1.85;font-size:16px}
+.rh-eq-t p b{color:#46632A}
+.rh-eq-t ul{list-style:none;margin:0;padding:16px 20px;background:#F6F1E6;border-radius:14px}
+.rh-eq-t li{position:relative;padding-left:22px;color:#42352B;font-size:15px;line-height:2}
+.rh-eq-t li::before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:50%;background:#B99061}
+@media (max-width:900px){.rh-eq-row{grid-template-columns:1fr;gap:22px;margin-top:40px}.rh-eq-row.rev .rh-eq-img{order:0}.rh-eq-t h3{font-size:21px}}
 .rh-wm{background:linear-gradient(120deg,#46632A,#587B35);color:#fff;padding:100px 0;margin-bottom:100px}
 .rh-wm-in{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
 .rh-wm-img{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}.rh-wm-img img{display:block;width:100%}
@@ -1904,6 +1920,28 @@ td.l,th.l{text-align:left}
         <div class="rh-card"><div class="im"><img src="img/rh_2.jpg" alt="워크메이트 보행 보조 장비로 걷기 훈련을 하는 어르신들"></div><div class="tx"><span class="n">03</span><h3>워크메이트 보행 훈련</h3><p>천장 레일에 연결된 보행 보조 장비로 넘어질 걱정을 덜고, 스스로 걷는 연습을 안전하게 이어 갑니다.</p></div></div>
       </div>
 
+      <div class="rh-eq dsv-wrap">
+        <div class="dsv-head"><small class="dsv-eb">EQUIPMENT</small><h2>재활을 위한 전문 장비</h2><p class="rh-eq-lead">물리치료사가 어르신 한 분 한 분의 상태에 맞춰 장비와 강도를 정해 드립니다.</p></div>
+        <div class="rh-eq-row">
+          <div class="rh-eq-img"><img src="img/rh_eq1.jpg" alt="물리치료 베드와 재활 운동기구가 갖춰진 물리치료실 전경" loading="lazy"><span class="dsv-tag">물리치료실 전경</span></div>
+          <div class="rh-eq-t"><span class="n">01</span><h3>한 공간에서 이어지는 치료와 운동</h3>
+            <p>창이 넓고 밝은 물리치료실에 <b>물리치료 베드</b>, <b>온열·전기 치료기</b>, <b>상하지 운동기</b>, <b>실내 자전거</b>를 함께 갖췄습니다. 치료를 받은 뒤 바로 옆에서 운동으로 이어갈 수 있어 이동 부담이 적습니다.</p>
+            <ul><li>안전 손잡이가 이어진 넓은 동선</li><li>치료 후 편히 쉬는 휴식 공간</li><li>사무실과 유리창으로 이어져 늘 지켜보는 구조</li></ul></div>
+        </div>
+        <div class="rh-eq-row rev">
+          <div class="rh-eq-img"><img src="img/rh_eq3.jpg" alt="적외선 온열 램프와 전기 치료기가 설치된 물리치료 베드" loading="lazy"><span class="dsv-tag">물리치료 베드</span></div>
+          <div class="rh-eq-t"><span class="n">02</span><h3>물리치료 베드 · 온열 · 전기 치료</h3>
+            <p>침대마다 <b>적외선 온열 램프</b>와 <b>온열 패드</b>를 두어 굳은 근육을 따뜻하게 풀어 드리고, <b>전기 치료기</b>로 어깨·허리·무릎 등 불편한 부위를 관리합니다. 안전 난간이 달린 전용 베드라 오르내리기도 편안합니다.</p>
+            <ul><li>적외선 온열 램프 · 온열 패드</li><li>전기 치료기 (저주파 등)</li><li>안전 난간이 있는 물리치료 전용 베드</li></ul></div>
+        </div>
+        <div class="rh-eq-row">
+          <div class="rh-eq-img"><img src="img/rh_eq2.jpg" alt="앉아서 팔과 다리를 함께 움직이는 수동 상하지 운동기(코끼리 자전거)" loading="lazy"><span class="dsv-tag">코끼리 자전거</span></div>
+          <div class="rh-eq-t"><span class="n">03</span><h3>코끼리 자전거 (상하지 운동기)</h3>
+            <p>등받이 의자에 편히 앉아 <b>팔과 다리를 함께 움직이는</b> 운동기구입니다. 서서 운동하기 어려운 어르신도 넘어질 걱정 없이 관절을 부드럽게 움직이고 근력을 유지할 수 있습니다. 발은 고정 밴드로 안전하게 잡아 줍니다.</p>
+            <ul><li>앉은 자세로 하는 안전한 전신 운동</li><li>의자 거리 · 높이를 체형에 맞게 조절</li><li>물리치료사가 운동 시간과 강도 안내</li></ul></div>
+        </div>
+      </div>
+
       <div class="rh-wm">
         <div class="dsv-wrap rh-wm-in">
           <div class="rh-wm-img"><img src="img/rh_8.jpg?v=3" alt="워크메이트 장비로 함께 운동하는 어르신들"></div>
@@ -2334,7 +2372,7 @@ const PAGES = ['home', ...MENU.map(m=>m.id)];
 
 function buildMenus(){
   $('#gnb').innerHTML = MENU.map(m=>`<li data-p="${m.id}"><a href="#${m.id}">${m.name}</a><div class="sub">${m.sub.map(s=>`<a href="#${m.id}-${s[0]}">${s[1]}</a>`).join('')}</div></li>`).join('');
-  $('#mnav-panel').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><img src="${IMG.logo}" style="height:34px" alt=""><button class="btn light sm" onclick="$('#mnav').classList.remove('open')">닫기</button></div>`+
+  $('#mnav-panel').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><img src="img/logo_mobile.png?v=1" style="height:34px;max-width:calc(100% - 70px);object-fit:contain;object-position:left" alt="재활특화 프리미엄 데이케어 숲"><button class="btn light sm" onclick="$('#mnav').classList.remove('open')">닫기</button></div>`+
     MENU.map(m=>`<h5>${m.name}</h5>${m.sub.map(s=>`<a href="#${m.id}-${s[0]}">${s[1]}</a>`).join('')}`).join('')+
     `<h5>상담 신청</h5><a href="#" onclick="openCall();return false">전화 상담 연결</a>`;
   $('#acc').innerHTML = MENU.map(m=>`<div data-p="${m.id}"><button onclick="this.parentNode.classList.toggle('open')">${m.name}<svg><use href="#i-chev"/></svg></button><div class="subs">${m.sub.map(s=>`<a href="#${m.id}-${s[0]}">${s[1]}</a>`).join('')}</div></div>`).join('');
@@ -3111,10 +3149,10 @@ document.querySelectorAll('#about-greeting .bs-body>p:not(.big-quote)').forEach(
 
 
 /* ---------- 물리치료 · 재활 ---------- */
-const RH_IMG=[['img/rh_6.jpg?v=3','밝고 아늑한 물리치료실'],['img/rh_8.jpg?v=3','워크메이트 그룹 운동'],['img/rh_7.jpg?v=3','워크메이트 보행 훈련'],['img/rh_1.jpg','물리치료실'],['img/rh_5.jpg','물리치료사의 1:1 관리'],['img/rh_3.jpg','온열 · 전기자극 물리치료'],['img/rh_4.jpg','물리치료 시간'],['img/rh_2.jpg','워크메이트 보행 훈련']];
+const RH_IMG=[['img/rh_6.jpg?v=3','밝고 아늑한 물리치료실'],['img/rh_8.jpg?v=3','워크메이트 그룹 운동'],['img/rh_7.jpg?v=3','워크메이트 보행 훈련'],['img/rh_1.jpg','물리치료실'],['img/rh_5.jpg','물리치료사의 1:1 관리'],['img/rh_3.jpg','온열 · 전기자극 물리치료'],['img/rh_4.jpg','물리치료 시간'],['img/rh_2.jpg','워크메이트 보행 훈련'],['img/rh_eq1.jpg','물리치료실 전경'],['img/rh_eq3.jpg','물리치료 베드 · 온열 · 전기 치료'],['img/rh_eq2.jpg','코끼리 자전거 (상하지 운동기)']];
 function viewRh(i){ const n=RH_IMG.length, p=RH_IMG[(i+n)%n]; i=(i+n)%n;
   modal(`<div class="fac-view"><img src="${p[0]}" alt="${p[1]}"><div class="fv-cap"><b>${p[1]}</b></div><div class="actions"><button class="btn light" onclick="viewRh(${i-1})">◀ 이전</button><span style="margin:auto;color:var(--muted)">${i+1} / ${n}</span><button class="btn light" onclick="viewRh(${i+1})">다음 ▶</button><button class="btn" onclick="closeModal()">닫기</button></div></div>`, true); }
-setupReveal('daycare-rehab',[['.rh-hero-t>*','left',110],['.rh-hero-img','right'],['.rh-card','up',150],['.rh-wm-img','left'],['.rh-wm-t>*','right',110],['.dsv-head','up'],['.rh-flow>div','up',140],['.rh-gal figure','zoom',90],['.dsv-cta','up']]);
+setupReveal('daycare-rehab',[['.rh-hero-t>*','left',110],['.rh-hero-img','right'],['.rh-card','up',150],['.rh-eq-img','zoom'],['.rh-eq-t>*','up',90],['.rh-wm-img','left'],['.rh-wm-t>*','right',110],['.dsv-head','up'],['.rh-flow>div','up',140],['.rh-gal figure','zoom',90],['.dsv-cta','up']]);
 setupReveal('daycare-intro',[['.rh-band-img','left'],['.rh-band-t>*','right',110]]);
 /* ---------- 이용안내: 단계 슬라이더 ---------- */
 const GSL={};
