@@ -2275,6 +2275,7 @@ function load(){
     if(!x.addr || x.addr==='주소를 입력해 주세요') x.addr=o.addr;
     if(!x.tel || x.tel==='000-0000-0000') x.tel=o.tel;
     if(!x.cap) x.cap=o.cap; });
+  (d.gallery||[]).forEach(g=>{ if(g.title) g.title=g.title.replace(/워크메이트|워킹 슬링/g,'워킹슬링'); });  /* 장비 명칭 통일 */
   d.accounts=(d.accounts||[]).filter(a=>a.id!=='admin');
   if(!d.accounts.some(a=>a.id==='supdc0301')) d.accounts.unshift({id:'supdc0301', pwh:'96eba259492c3a701d9127b5387711f4fda67f9f5cf78130ee54484e83f5bdbc', branch:'all', name:'통합 관리자'});
   if(!d.homecare) d.homecare={name:'21세기홈케어센터', addr:'서울 관악구 관악로 226 (봉천동)', tel:'02-888-1717', hours:'평일 09:00~18:00',
