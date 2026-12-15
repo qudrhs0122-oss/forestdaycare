@@ -138,7 +138,7 @@ body.show-ans .anskey{display:block}
 <div class="view on" id="v-plan"><div class="plan">
   <h2 id="plan-title" style="margin:0 0 14px"></h2>
   <table><thead><tr><th style="width:80px">시간</th><th>활동</th><th style="width:150px">진행 방식</th></tr></thead><tbody id="plan-body"></tbody></table>
-  <div class="go"><button class="btn" onclick="tvStart()" style="font-size:20px;padding:16px 34px">▶ TV 수업 시작</button><button class="btn ln" onclick="setView('paper')">학습지 보기 · 인쇄</button></div>
+  <div class="go" style="align-items:center;flex-wrap:wrap"><label style="font-size:15px;color:#6B5E52">목소리 <select id="vsel" onchange="try{localStorage.setItem('sup-class-voice',this.value)}catch(e){}" style="font:inherit;padding:8px;border-radius:8px;border:1px solid #D8CBB8"></select></label><button class="btn ln" onclick="const v=T.voice;T.voice=true;speak('어르신들, 안녕하세요! 오늘도 즐겁게 공부해 볼까요?');T.voice=v">🔊 미리 듣기</button><button class="btn" onclick="tvStart()" style="font-size:20px;padding:16px 34px">▶ TV 수업 시작</button><button class="btn ln" onclick="setView('paper')">학습지 보기 · 인쇄</button></div>
   <div class="note">
     · 학습지는 <b>하루 1인 A4 1장</b>, 흑백 단면 인쇄용입니다. 60·90·120분 모두 같은 학습지를 씁니다.<br>
     · 요일마다 과목이 정해져 있고, <b>수업일(주차)이 바뀌면 문제가 새로 만들어집니다.</b> 같은 날짜는 언제 열어도 같은 학습지가 나옵니다.<br>
@@ -379,7 +379,16 @@ function tvPause(){ T.paused=!T.paused; document.getElementById('tv-pause').text
 function tvAns(){ T.showA=true; drawCard(true); }
 function tvNext(){ const s=T.steps[T.si]; if(T.ci<s.cards.length-1){ T.ci++; } else if(T.si<T.steps.length-1){ T.si++; T.ci=0; } else return; showCard(); }
 function tvPrev(){ if(T.ci>0) T.ci--; else if(T.si>0){ T.si--; T.ci=T.steps[T.si].cards.length-1; } showCard(); }
-function speak(t){ if(!T.voice||!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; u.rate=.85; u.pitch=1; const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+/* 밝고 귀여운 여성 목소리: 한국어 여성 음성을 우선 고르고 톤을 살짝 올립니다 */
+const FEMALE=/SunHi|Sun-Hi|Heami|Yuna|Seoyeon|Jimin|JiMin|Yujin|Seohyun|SoonBok|Google 한국|female|여성|여자/i, MALE=/InJoon|Hyunsu|BongJin|GookMin|Minsu|male|남성|남자/i;
+function koVoices(){ return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^ko/i.test(v.lang)); }
+function pickVoice(){ const vs=koVoices(); let sel=''; try{ sel=localStorage.getItem('sup-class-voice')||''; }catch(e){}
+  return vs.find(v=>v.name===sel) || vs.find(v=>/SunHi/i.test(v.name)&&/Online|Natural/i.test(v.name)) || vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))) || vs.find(v=>!MALE.test(v.name)) || vs[0]; }
+function speak(t){ if(!T.voice||!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; const v=pickVoice(); if(v) u.voice=v;
+  u.pitch=1.35; u.rate=.95; u.volume=1; speechSynthesis.speak(u); }
+function fillVoices(){ const s=document.getElementById('vsel'); if(!s) return; const vs=koVoices(), cur=pickVoice();
+  s.innerHTML=vs.length?vs.map(v=>`<option ${cur&&v.name===cur.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''}</option>`).join(''):'<option>이 기기에 한국어 음성이 없어요</option>'; }
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=fillVoices;
 function showCard(){ const c=T.steps[T.si].cards[T.ci]; T.cardLeft=c.sec; T.showA=false; drawCard(); speak(c.say||''); const a=document.getElementById('bgm'); if(c.music){ a.volume=.5; a.currentTime=0; a.play().catch(()=>{}); } else a.pause(); }
 function drawCard(){
   const s=T.steps[T.si], c=s.cards[T.ci], [dn,sub]=DAYS[DAY];
@@ -417,7 +426,7 @@ document.getElementById('days').onclick=e=>{ const b=e.target.closest('button');
 document.getElementById('mins').onclick=e=>{ const b=e.target.closest('button'); if(b){ MIN=+b.dataset.m; refresh(); } };
 document.getElementById('tabs').onclick=e=>{ const b=e.target.closest('button'); if(b) setView(b.dataset.v); };
 document.getElementById('date').onchange=()=>{ const d=curDate(); const w=(d.getDay()+6)%7; if(w<5) DAY=w; refresh(); };
-(function init(){ const t=new Date(); document.getElementById('date').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; const w=(t.getDay()+6)%7; DAY=w<5?w:0; try{ const s=JSON.parse(localStorage.getItem('sup-class')||'{}'); if(s.MIN) MIN=s.MIN; }catch(e){} if(window.speechSynthesis) speechSynthesis.getVoices(); refresh(); })();
+(function init(){ const t=new Date(); document.getElementById('date').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; const w=(t.getDay()+6)%7; DAY=w<5?w:0; try{ const s=JSON.parse(localStorage.getItem('sup-class')||'{}'); if(s.MIN) MIN=s.MIN; }catch(e){} if(window.speechSynthesis) speechSynthesis.getVoices(); refresh(); fillVoices(); setTimeout(fillVoices,800); })();
 </script>
 </body>
 </html>
