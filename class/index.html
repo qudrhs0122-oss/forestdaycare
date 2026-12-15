@@ -104,6 +104,8 @@ body.show-ans .anskey{display:block}
 .tv-card .big-a{animation:pop .4s ease}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .tv-ctl button:disabled{opacity:.35;cursor:default}
 .tv-ws.sa .ans{display:inline}
+.snd-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:rgba(66,53,43,.94);color:#fff;font-size:clamp(22px,2.6vw,40px);line-height:1.6;text-align:center;padding:30px 46px;border-radius:28px;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.snd-tip b{color:#F3D9B1}
 .tv-msg{position:absolute;left:50%;top:24px;transform:translateX(-50%);background:var(--br);color:#fff;font-size:22px;font-weight:700;padding:12px 26px;border-radius:999px;z-index:5}
 .tv-card .big-a{margin-top:30px;font-size:clamp(44px,5vw,90px);font-weight:900;color:var(--g)}
 .tv-card .icons{display:flex;justify-content:center;gap:50px;margin:20px 0}
@@ -195,7 +197,7 @@ body.show-ans .anskey{display:block}
   <h2 id="plan-title" style="margin:0 0 14px"></h2>
   <table><thead><tr><th style="width:80px">시간</th><th>활동</th><th style="width:150px">진행 방식</th></tr></thead><tbody id="plan-body"></tbody></table>
   <div class="go" style="align-items:center;flex-wrap:wrap"><label style="font-size:15px;color:#6B5E52">목소리 <select id="vsel" onchange="try{localStorage.setItem('sup-class-voice',this.value)}catch(e){}" style="font:inherit;padding:8px;border-radius:8px;border:1px solid #D8CBB8"></select></label><button class="btn ln" onclick="const v=T.voice;T.voice=true;speak('어르신들, 안녕하세요! 오늘도 즐겁게 공부해 볼까요?');T.voice=v">🔊 미리 듣기</button><button class="btn" onclick="tvStart()" style="font-size:20px;padding:16px 34px">▶ TV 수업 시작</button><button class="btn ln" onclick="setView('paper')">학습지 보기 · 인쇄</button></div>
-  <div class="note">
+  <div class="note"><b>📺 TV 리모컨</b> — 가운데(확인) : 다음 화면 · ◀ ▶ : 이전/다음 · ▲ : 정답 공개 · ▼ : 일시정지 · 뒤로 : 수업 끝내기<br>
     · 학습지는 <b>하루 1인 A4 1장</b>, 흑백 단면 인쇄용입니다. 60·90·120분 모두 같은 학습지를 씁니다.<br>
     · 요일마다 과목이 정해져 있고, <b>수업일(주차)이 바뀌면 문제가 새로 만들어집니다.</b> 같은 날짜는 언제 열어도 같은 학습지가 나옵니다.<br>
     · TV 수업은 시간에 맞춰 <b>자동으로 넘어가고 음성으로 안내</b>합니다. 리모컨·키보드: ◀ ▶ 이전/다음, 스페이스 일시정지, F 전체화면, Esc 종료.<br>
@@ -212,7 +214,7 @@ body.show-ans .anskey{display:block}
   <div class="tv-top"><div class="tt" id="tv-tt"></div><div class="clock" id="tv-clock"></div></div>
   <div class="tv-prog"><i id="tv-bar"></i></div>
   <div class="tv-main" id="tv-main"></div>
-  <div class="tv-ctl"><button onclick="tvPrev()">◀ 이전</button><button class="pri" id="tv-pause" onclick="tvPause()">❚❚ 일시정지</button><button onclick="tvNext()">다음 ▶</button><span class="stp" id="tv-step"></span><button onclick="tvAns()" id="tv-ans">정답 공개</button><button onclick="tvVoice()" id="tv-vbtn">🔊 음성 켜짐</button><button onclick="tvFull()">전체화면</button><button onclick="tvEnd()">종료</button></div>
+  <div class="tv-ctl" onmousedown="event.preventDefault()"><button onclick="tvPrev()">◀ 이전</button><button class="pri" id="tv-pause" onclick="tvPause()">❚❚ 일시정지</button><button onclick="tvNext()">다음 ▶</button><span class="stp" id="tv-step"></span><button onclick="tvAns()" id="tv-ans">정답 공개</button><button onclick="tvVoice()" id="tv-vbtn">🔊 음성 켜짐</button><button onclick="tvFull()">전체화면</button><button onclick="tvEnd()">종료</button></div>
 </div>
 <audio id="bgm" src="/img/bgm_healing.mp3" loop></audio>
 
@@ -504,6 +506,7 @@ function cardsFor(k,mins){
   return out;
 }
 function tvStart(){
+  unlockSound();
   build(); const p=PLANS[MIN];
   T.steps=p.map(([k,m])=>({k,m,cards:cardsFor(k,m)})); T.si=0; T.ci=0; T.paused=false;
   document.getElementById('tv').classList.add('on'); try{ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }catch(e){}
@@ -521,22 +524,29 @@ const FEMALE=/SunHi|Sun-Hi|Heami|Yuna|Seoyeon|Jimin|JiMin|Yujin|Seohyun|SoonBok|
 function koVoices(){ return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^ko/i.test(v.lang)); }
 function pickVoice(){ const vs=koVoices(); let sel=voiceMode();
   return vs.find(v=>v.name===sel) || vs.find(v=>/SunHi/i.test(v.name)&&/Online|Natural/i.test(v.name)) || vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))) || vs.find(v=>!MALE.test(v.name)) || vs[0]; }
-let AU=null, AUQ=[], AUID=0;
+let AU=null, AUQ=[], AUID=0, TTSA=null, SOUND_OK=false, LASTSAY='';
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+function unlockSound(){ try{ if(!TTSA){ TTSA=new Audio(); TTSA.setAttribute('playsinline',''); }
+  TTSA.src=SIL; const p=TTSA.play(); p&&p.then(()=>{SOUND_OK=true;}).catch(()=>{});
+  const b=document.getElementById('bgm'); b.muted=true; const q=b.play(); q&&q.then(()=>{b.pause();b.muted=false;}).catch(()=>{b.muted=false;});
+  if(window.speechSynthesis){ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); } }catch(e){} hideSoundTip(); }
+function showSoundTip(){ if(document.getElementById('snd-tip')) return; const d=document.createElement('div'); d.id='snd-tip'; d.className='snd-tip'; d.innerHTML='🔇 소리가 꺼져 있어요<br><b>리모컨 가운데(확인) 버튼</b>을 누르면 소리가 켜져요'; d.onclick=()=>{ unlockSound(); speak(LASTSAY); }; document.getElementById('tv').appendChild(d); }
+function hideSoundTip(){ const d=document.getElementById('snd-tip'); if(d) d.remove(); }
 function voiceMode(){ try{ return localStorage.getItem('sup-class-voice')||'__cute'; }catch(e){ return '__cute'; } }
-function stopVoice(){ AUID++; AUQ=[]; if(AU){ try{AU.pause();}catch(e){} AU=null; } if(window.speechSynthesis) speechSynthesis.cancel(); }
+function stopVoice(){ AUID++; AUQ=[]; if(AU){ try{AU.pause();}catch(e){} } if(window.speechSynthesis) speechSynthesis.cancel(); }
 function chunks(s){ const out=[]; s.split(/(?<=[.!?。])\s+/).forEach(x=>{ while(x.length>150){ const k=x.lastIndexOf(' ',150)>40?x.lastIndexOf(' ',150):150; out.push(x.slice(0,k)); x=x.slice(k).trim(); } if(x.trim()) out.push(x.trim()); }); return out; }
 function cuteSpeak(s){ const id=++AUID; AUQ=chunks(s); const next=()=>{ if(id!==AUID||!AUQ.length) return; const q=AUQ.shift();
-  const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&ttsspeed=1&q='+encodeURIComponent(q));
+  if(!TTSA){ TTSA=new Audio(); TTSA.setAttribute('playsinline',''); } const a=TTSA; a.onended=null; a.onerror=null; a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&ttsspeed=1&q='+encodeURIComponent(q);
   a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false; a.playbackRate=1.13; a.volume=1; AU=a;
   a.onended=next; a.onerror=()=>{ if(id!==AUID) return; AUQ=[]; deviceSpeak(s); };
-  a.play().catch(()=>{ if(id===AUID){ AUQ=[]; deviceSpeak(s); } }); }; next(); }
-function speak(t){ if(!T.voice) return; stopVoice(); const s=t.replace(/<[^>]+>/g,''); if(!s.trim()) return; if(voiceMode()==='__cute') cuteSpeak(s); else deviceSpeak(s); }
+  a.play().then(()=>{SOUND_OK=true;hideSoundTip();}).catch(err=>{ if(id!==AUID) return; AUQ=[]; if(err&&err.name==='NotAllowedError') showSoundTip(); else deviceSpeak(s); }); }; next(); }
+function speak(t){ LASTSAY=t||''; if(!T.voice) return; stopVoice(); const s=t.replace(/<[^>]+>/g,''); if(!s.trim()) return; if(voiceMode()==='__cute') cuteSpeak(s); else deviceSpeak(s); }
 function deviceSpeak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; const v=pickVoice(); if(v) u.voice=v;
   u.pitch=1.5; u.rate=1; u.volume=1; speechSynthesis.speak(u); }
 function fillVoices(){ const s=document.getElementById('vsel'); if(!s) return; const vs=koVoices(), cur=pickVoice(), md=voiceMode();
   s.innerHTML=`<option value="__cute" ${md==='__cute'?'selected':''}>밝고 귀여운 여자 목소리 (추천)</option>`+vs.map(v=>`<option ${md!=='__cute'&&cur&&v.name===cur.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''} · 기기 음성</option>`).join(''); }
 if(window.speechSynthesis) speechSynthesis.onvoiceschanged=fillVoices;
-function showCard(){ const c=T.steps[T.si].cards[T.ci]; T.cardLeft=c.sec; T.showA=false; drawCard(); speak(c.say||''); const a=document.getElementById('bgm'); if(c.music){ a.volume=.5; a.currentTime=0; a.play().catch(()=>{}); } else a.pause(); }
+function showCard(){ const c=T.steps[T.si].cards[T.ci]; T.cardLeft=c.sec; T.showA=false; drawCard(); speak(c.say||''); const a=document.getElementById('bgm'); if(c.music){ a.volume=.5; a.currentTime=0; a.play().catch(err=>{ if(err&&err.name==='NotAllowedError') showSoundTip(); }); } else a.pause(); }
 function drawCard(){
   const s=T.steps[T.si], c=s.cards[T.ci], [dn,sub]=DAYS[DAY];
   document.getElementById('tv-tt').innerHTML=`${NAMES[s.k][0].replace('TV 퀴즈',quizName())}<small>${dn}요일 ${sub} · ${T.si+1}/${T.steps.length}단계</small>`;
@@ -564,7 +574,20 @@ function tick(){ updClock(); if(T.paused) return; T.cardLeft--; updCd(); const c
 function updCd(){ const e=document.getElementById('cd'); if(e){ const m=Math.floor(T.cardLeft/60), s=T.cardLeft%60; e.textContent=m?`${m}:${String(s).padStart(2,'0')}`:s; }
   const tot=T.steps.reduce((a,s)=>a+s.cards.reduce((b,c)=>b+c.sec,0),0); let done=0; for(let i=0;i<T.si;i++) done+=T.steps[i].cards.reduce((b,c)=>b+c.sec,0); for(let j=0;j<T.ci;j++) done+=T.steps[T.si].cards[j].sec; done+=T.steps[T.si].cards[T.ci].sec-T.cardLeft; document.getElementById('tv-bar').style.width=(done/tot*100)+'%'; }
 function updClock(){ const d=new Date(); document.getElementById('tv-clock').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`; }
-addEventListener('keydown',e=>{ if(!document.getElementById('tv').classList.contains('on')) return; if(e.key==='ArrowRight'||e.key==='PageDown') tvNext(); else if(e.key==='ArrowLeft'||e.key==='PageUp') tvPrev(); else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tvPause(); } else if(e.key==='f'||e.key==='F') tvFull(); else if(e.key==='Escape') tvEnd(); else if(e.key==='a'||e.key==='A') tvAns(); });
+/* 리모컨/키보드: 가운데(확인)=다음, ◀▶=이전/다음, ▲=정답 공개, ▼·재생버튼=일시정지, 뒤로=종료 */
+addEventListener('keydown',e=>{ if(!document.getElementById('tv').classList.contains('on')) return;
+  const k=e.key, c=e.keyCode; let hit=true;
+  const tip=!!document.getElementById('snd-tip'); if(!SOUND_OK) unlockSound();
+  if(k==='Enter'||c===13||k==='OK'||k==='Select'||c===23){ if(tip){ unlockSound(); speak(LASTSAY); } else tvNext(); }
+  else if(k==='ArrowRight'||k==='PageDown'||k==='MediaTrackNext'||c===39||c===417) tvNext();
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='MediaTrackPrevious'||c===37||c===412) tvPrev();
+  else if(k==='ArrowUp'||c===38||k==='a'||k==='A'||c===403) tvAns();
+  else if(k==='ArrowDown'||c===40||k===' '||k==='MediaPlayPause'||c===10252||c===415||c===19) tvPause();
+  else if(k==='f'||k==='F') tvFull();
+  else if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||c===10009||c===461||c===8) tvEnd();
+  else hit=false;
+  if(hit){ e.preventDefault(); e.stopPropagation(); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); }
+},true);
 addEventListener('resize',()=>{ if(document.getElementById('tv').classList.contains('on')) drawCard(); });
 
 /* ===================== 화면 구성 ===================== */
