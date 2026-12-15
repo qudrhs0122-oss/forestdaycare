@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>시니어 캠퍼스 숲 · 인지교실</title>
+<meta name="description" content="매일 새로운 두뇌 수업 — 월 인지 · 화 언어 · 수 미술 · 목 수리 · 금 음악. TV 수업과 A4 학습지로 함께해요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시니어캠퍼스 숲">
+<meta property="og:title" content="시니어 캠퍼스 숲 · 인지교실">
+<meta property="og:description" content="매일 새로운 두뇌 수업 — 월 인지 · 화 언어 · 수 미술 · 목 수리 · 금 음악">
+<meta property="og:url" content="https://forestdaycare.co.kr/class/">
+<meta property="og:image" content="https://forestdaycare.co.kr/img/og_class.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.svg?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
@@ -115,13 +124,44 @@ body.show-ans .anskey{display:block}
 .plan th{background:var(--iv)}
 .plan .go{display:flex;gap:12px;justify-content:center;margin:22px 0}
 .plan .note{font-size:14px;color:#6B5E52;line-height:1.8;background:#fff;border-radius:14px;padding:16px 20px}
+/* 모바일 */
+@media (max-width:760px){
+  .bar{padding:10px 12px;gap:8px}
+  .bar h1{font-size:17px;width:100%;margin:0}
+  .bar .seg{flex:1 1 auto}.bar .seg button{flex:1;padding:9px 6px;font-size:14px}
+  #days{width:100%}
+  .bar label{flex:1 1 auto}.bar input[type=date]{flex:1;min-width:0}
+  .tabs{margin-left:0;width:100%}
+  .plan{padding:0 12px;margin-top:16px}
+  .plan h2{font-size:18px!important;line-height:1.4}
+  .plan table{font-size:14px}.plan th,.plan td{padding:9px 8px}
+  .plan th:first-child{width:56px!important}.plan th:last-child{width:84px!important}
+  .plan .go{flex-direction:column;align-items:stretch}.plan .go label{justify-content:space-between}
+  .plan .go .btn{width:100%}
+  .paperwrap{padding:14px 0 40px}
+  .paperwrap .sheet{zoom:var(--sz,1)}
+  .tv-top{padding:10px 14px;gap:10px;flex-wrap:wrap}.tv-top .tt{font-size:18px}.tv-top .tt small{font-size:14px;display:block;margin:2px 0 0}.tv-top .clock{font-size:16px}
+  .tv-main{padding:14px;overflow:auto;align-items:flex-start}
+  .tv-card{margin:auto 0}
+  .tv-card .lab{font-size:17px;padding:6px 16px;margin-bottom:14px}
+  .tv-card h2{font-size:30px;margin-bottom:14px}.tv-card p{font-size:19px}
+  .tv-card .ch{gap:10px;margin-top:18px}.tv-card .ch div{min-width:0;flex:1 1 40%;padding:12px 10px;font-size:24px;border-width:3px;border-radius:16px}
+  .tv-card .big-a{font-size:34px;margin-top:16px}
+  .tv-card .icons{gap:14px;flex-wrap:wrap}.tv-card .icons svg{width:70px;height:70px}.tv-card .icons span{font-size:18px}
+  .cd{width:64px;height:64px;font-size:24px;border-width:4px;right:12px;bottom:12px}
+  .tv-ws{flex-direction:column;gap:12px;height:auto}
+  .tv-ws .mini{height:auto;width:46vw;align-self:center;overflow:hidden}
+  .tv-ws .zoom{height:auto;width:100%}
+  .tv-ws .zoom .lab{font-size:16px;padding:5px 14px}.tv-ws .zoom .zbox{border-width:5px;border-radius:16px}.tv-ws .zoom p{font-size:18px}
+  .tv-ctl{flex-wrap:wrap;gap:6px;padding:8px}.tv-ctl button{padding:10px 12px;font-size:15px;flex:1 1 auto}.tv-ctl .stp{width:100%;text-align:center;font-size:14px;margin:0;order:-1}
+}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff}
   .bar,.ptools,.view:not(#v-paper),#tv,.plan{display:none!important}
   #v-paper{display:block!important}
   .paperwrap{padding:0}
-  .sheet{box-shadow:none;page-break-after:always}
+  .sheet{box-shadow:none;page-break-after:always;zoom:1!important}
   body.show-ans .ans,body.show-ans .anskey{display:none!important}
 }
 </style>
@@ -201,12 +241,26 @@ const SHAPES=['○','△','□','☆','◇','♡'];
 const EXER=[['손뼉 치기','손뼉을 열 번 짝짝짝 쳐 볼까요?'],['주먹 쥐었다 펴기','주먹을 꽉 쥐었다가 활짝 폅니다. 열 번 반복해요.'],['어깨 으쓱','어깨를 귀까지 올렸다가 툭 내려 주세요.'],['목 돌리기','고개를 천천히 오른쪽으로, 왼쪽으로 돌려요.'],['손가락 세기','엄지부터 새끼손가락까지 하나씩 접으며 숫자를 세요.'],['손목 돌리기','두 손목을 빙글빙글 돌려 주세요.'],['발목 펴기','발끝을 앞으로 쭉 폈다가 몸 쪽으로 당겨요.'],['박수 리듬','짝 짝 짝짝짝! 리듬에 맞춰 손뼉을 쳐요.'],['깊은 숨쉬기','코로 숨을 크게 들이쉬고 입으로 후 내쉬어요.'],['엄지 검지 바꾸기','한 손은 엄지, 한 손은 검지를 펴고 번갈아 바꿔요.']];
 const COLORS=[['사과','빨간색'],['바나나','노란색'],['하늘','파란색'],['풀','초록색'],['당근','주황색'],['가지','보라색'],['눈','흰색'],['까마귀','검은색'],['귤','주황색'],['토마토','빨간색']];
 
+/* ---- 추가 콘텐츠 (매주 겹치지 않게 돌아가며 사용) ---- */
+SONGS2.push(['○○ 따라 강남 갔네','제비',['제비','참새','까치']],['울릉도 ○○○','트위스트',['트위스트','아리랑','타령']],['○○의 노래','가을',['가을','겨울','여름']],['고향 ○','하늘',['하늘','바다','마을']],['○○○ 엄마','동구 밖',['동구 밖','과수원','시냇가']],['푸른 ○○ 은하수','하늘',['하늘','바다','들판']],['나의 살던 ○○는','고향',['고향','마을','동네']],['○ 아리랑','진도',['진도','정선','밀양']],['○○ 부르는 소리','엄마가',['엄마가','친구가','누나가']],['노들강변 ○○','봄버들',['봄버들','진달래','개나리']]);
+RECALL.push('첫 월급으로 무엇을 샀나요?','결혼식 날 기억나는 일이 있나요?','어릴 적 우리 집 마당은 어땠나요?','가장 고마운 사람은 누구인가요?','잘하는 음식은 무엇인가요?','어릴 적 꿈은 무엇이었나요?','가장 좋아하는 꽃은 무엇인가요?','기억에 남는 선생님이 계신가요?','자녀가 어릴 때 기억나는 일은?','요즘 가장 즐거운 일은 무엇인가요?');
+COLORS.push(['수박 속','빨간색'],['병아리','노란색'],['단풍잎','빨간색'],['포도','보라색'],['오이','초록색'],['연탄','검은색'],['두부','흰색'],['레몬','노란색'],['바다','파란색'],['밤','갈색']);
+EXER.push(['어깨 두드리기','두 손으로 반대쪽 어깨를 톡톡 두드려요.'],['손 비비기','두 손바닥을 따뜻해질 때까지 비벼요.'],['팔 앞으로 뻗기','두 팔을 앞으로 쭉 뻗었다가 가슴으로 모아요.'],['귀 잡아당기기','귓불을 살짝 잡고 아래로 당겨 주세요.'],['눈 굴리기','눈동자를 위, 아래, 왼쪽, 오른쪽으로 움직여요.'],['무릎 두드리기','주먹으로 무릎 위를 톡톡 두드려요.']);
+OLD.push(['물지게','양쪽에 물통을 달아 어깨에 메던 것'],['호롱불','석유를 넣어 불을 밝히던 등'],['빨래판','빨래를 비벼 빨던 울퉁불퉁한 판'],['곰방대','할아버지가 담배를 피우던 긴 대'],['아궁이','부엌에서 불을 때 밥을 짓던 곳'],['라디오','온 가족이 모여 드라마를 듣던 것']);
+PAIRS.push(['냄비','뚜껑'],['책','책갈피'],['실내화','신발장'],['안경','안경집'],['주전자','컵'],['도마','칼']);
+SHOP.push(['두유',2000],['참기름',8000],['고구마 한 봉지',5500],['떡',3000],['양파',2500],['미역',4000]);
+const MIXQ=[['빨강과 노랑을 섞으면?','주황색'],['파랑과 노랑을 섞으면?','초록색'],['빨강과 파랑을 섞으면?','보라색'],['흰색과 빨강을 섞으면?','분홍색'],['무지개는 몇 가지 색일까요?','일곱 가지'],['흰색과 검은색을 섞으면?','회색'],['신호등에서 멈추는 색은?','빨간색'],['신호등에서 건너는 색은?','초록색'],['태극기 바탕은 무슨 색?','흰색'],['소방차는 무슨 색?','빨간색'],['우체통은 무슨 색?','빨간색'],['가을 은행잎은 무슨 색?','노란색'],['밤하늘은 무슨 색?','검은색'],['개나리꽃은 무슨 색?','노란색'],['진달래꽃은 무슨 색?','분홍색'],['구급차는 무슨 색?','흰색']];
+const LIFEQ=[['일주일은 며칠?','7일'],['1년은 몇 달?','12달'],['하루는 몇 시간?','24시간'],['1시간은 몇 분?','60분'],['천 원짜리 열 장은?','만 원'],['손가락은 모두 몇 개?','10개'],['1년은 며칠?','365일'],['한 달은 대략 며칠?','30일'],['오백 원 동전 두 개는?','천 원'],['계란 한 판은 몇 개?','30개'],['열두 달 중 가장 짧은 달은?','2월'],['한 시간 반은 몇 분?','90분'],['양말 한 켤레는 몇 짝?','2짝'],['만 원짜리 다섯 장은?','오만 원'],['사계절은 모두 몇 개?','4개'],['반나절은 몇 시간?','12시간'],['연필 한 다스는 몇 자루?','12자루'],['백 원 동전 열 개는?','천 원']];
+const TALK=['오늘 아침에는 무엇을 드셨나요?','요즘 가장 생각나는 사람은 누구인가요?','이번 주에 가장 즐거웠던 일은?','좋아하는 반찬 한 가지를 말해 볼까요?','젊을 때 하던 일은 무엇이었나요?','가 보고 싶은 곳이 있으신가요?','손주에게 해 주고 싶은 말이 있나요?','어릴 적 별명은 무엇이었나요?','가장 좋아하는 계절 음식은?','건강을 위해 하는 일이 있나요?','고향의 자랑거리는 무엇인가요?','오늘 기분을 한 단어로 말해 볼까요?','즐겨 보는 텔레비전 프로그램은?','명절에 꼭 먹던 음식은?','처음 서울에 왔을 때 기억나나요?','좋아하는 노래 한 소절을 불러 볼까요?'];
 /* ===================== 날짜·씨앗 ===================== */
 const DAYS=[['월','인지·기억력'],['화','언어·한글'],['수','미술·창의력'],['목','수리·생활계산'],['금','음악·회상']];
 let DAY=0, MIN=90;
 function weekKey(d){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const day=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-day+3); const y=t.getUTCFullYear(); const f=new Date(Date.UTC(y,0,4)); return y*100+1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7); }
 function rng(seed){ let s=seed>>>0||1; return ()=>{ s^=s<<13; s>>>=0; s^=s>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
-let R=Math.random;
+let R=Math.random, NWK=0;
+/* 같은 요일이라도 매주 다른 문제: 고정 순서로 섞은 목록에서 회차(NWK)마다 다음 묶음을 꺼냅니다 */
+function rot(a,n,salt){ const r0=rng(salt*7919+a.length*31+13); const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(r0()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } n=Math.min(n,b.length); const st=(NWK*n)%b.length, o=[]; for(let i=0;i<n;i++) o.push(b[(st+i)%b.length]); return o; }
+const QN=()=>({60:4,90:6,120:8})[MIN]||6;
 const pick=a=>a[Math.floor(R()*a.length)];
 const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const sample=(a,n)=>shuffle(a).slice(0,n);
@@ -219,63 +273,65 @@ function dateLabel(d){ return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.ge
 /* ===================== 오늘 콘텐츠 만들기 ===================== */
 let C=null;
 function build(){
-  const d0=curDate(), d=new Date(d0); d.setDate(d0.getDate()-((d0.getDay()+6)%7)+DAY); R=rng(weekKey(d)*10+DAY+7);
+  const d0=curDate(), d=new Date(d0); d.setDate(d0.getDate()-((d0.getDay()+6)%7)+DAY); NWK=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,5))/6048e5)+520; R=rng(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate());
   const c={day:DAY,date:d,ws:[],tvq:[],shout:[],tvq2:[]};
   if(DAY===0){ // 월 인지·기억력
-    const all=sample(ICN,8), mem=all.slice(0,4);
+    const all=rot(ICN,8,1), mem=all.slice(0,4);
     c.mem=mem;
     c.ws.push({t:'TV에서 본 그림 4개에 동그라미 하세요.',h:`<div class="grid4">${shuffle(all).map(n=>ico(n,n+'<span class="ans"> '+(mem.includes(n)?'○':'')+'</span>')).join('')}</div>`,a:'정답: '+mem.join(', '),say:'TV에서 보신 그림 네 개를 기억하시나요? 종이에서 찾아 동그라미를 그려 주세요.'});
     const m=sample(ICN.filter(x=>!all.includes(x)),4), rr=shuffle(m);
     c.ws.push({t:'같은 그림끼리 선으로 연결하세요.',h:`<div class="match">${m.map((n,i)=>`<div class="l">${ico(n,'','sm')}<i class="dot"></i></div><div></div><div class="r"><i class="dot"></i>${ico(rr[i],'','sm')}</div>`).join('')}</div>`,a:'같은 그림끼리 연결',say:'왼쪽 그림과 똑같은 그림을 오른쪽에서 찾아 선으로 이어 주세요.'});
     const [s1,s2,s3]=sample(SHAPES,3); const seq=[s1,s2,s1,s2,s1], ansS=s2; const opts=shuffle([s2,s1,s3]);
     c.ws.push({t:'다음에 올 모양을 고르세요.',h:`<div><div class="pat">${seq.join(' ')} ?</div><div class="opts">${opts.map((o,i)=>`<span>${'①②③'[i]} ${o}</span>`).join('')}</div></div>`,a:'정답: '+'①②③'[opts.indexOf(ansS)]+' '+ansS,say:'모양이 번갈아 나옵니다. 물음표 자리에 올 모양을 골라 보세요.'});
-    const q=[]; for(let i=0;i<5;i++){ const s=sample(ICN,4), miss=s[3]; q.push({type:'missing',show:s.slice(0,3).concat(miss),gone:miss,choices:shuffle([miss,...sample(ICN.filter(x=>!s.includes(x)),2)])}); } c.tvq=q;
-    c.shout=sample(PROVERB,6).map(p=>({q:p[0]+' …?',a:p[1]}));
-    c.tvq2=sample(COLORS,6).map(x=>({q:`${x[0]}는 무슨 색일까요?`,a:x[1]}));
+    const q=[]; for(let i=0;i<QN();i++){ const s=sample(ICN,4), miss=s[3]; q.push({type:'missing',show:s.slice(0,3).concat(miss),gone:miss,choices:shuffle([miss,...sample(ICN.filter(x=>!s.includes(x)),2)])}); } c.tvq=q;
+    c.shout=rot(PROVERB,QN(),2).map(p=>({q:p[0]+' …?',a:p[1]}));
+    c.tvq2=rot(COLORS,QN(),3).map(x=>({q:`${x[0]}는 무슨 색일까요?`,a:x[1]}));
   }
   if(DAY===1){ // 화 언어·한글
-    const pv=sample(PROVERB.map((p,i)=>[p,PROVERB_KEY[i]]),3);
+    const pv=rot(PROVERB.map((p,i)=>[p,PROVERB_KEY[i]]),3,11);
     c.ws.push({t:'속담을 완성하세요. 알맞은 말에 동그라미 하세요.',h:`<div class="words c1">${pv.map(([p,k])=>{ const opts=shuffle([k[0],k[1]]); const tail=p[1].replace(k[0],'<span class="blank">　</span>'); const head=p[0].replace(k[0],'<span class="blank">　</span>'); const inHead=p[0].includes(k[0]); return `<div>${inHead?head:p[0]} ${inHead?p[1]:tail} <span class="small-opts">( ${opts.join(' / ')} )</span><span class="ans"> → ${k[0]}</span></div>`; }).join('')}</div>`,a:'정답: '+pv.map(x=>x[1][0]).join(', '),say:'속담의 빈칸에 들어갈 말을 괄호 안에서 골라 동그라미 해 주세요.'});
-    const cw=sample(CHO_WORDS,4);
+    const cw=rot(CHO_WORDS,4,12);
     c.ws.push({t:'초성을 보고 낱말을 맞혀 보세요.',h:`<div class="words c2">${cw.map(([w,cat])=>`<div><b style="font-size:24pt;letter-spacing:2mm">${cho(w)}</b> <span style="font-size:13pt">(${cat})</span> <span class="blank" style="min-width:30mm">　</span><span class="ans">${w}</span></div>`).join('')}</div>`,a:'정답: '+cw.map(x=>x[0]).join(', '),say:'자음만 보고 어떤 낱말인지 맞혀 보세요. 괄호 안에 힌트가 있어요.'});
-    const pr=sample(PAIRS,4), rr=shuffle(pr.map(p=>p[1]));
+    const pr=rot(PAIRS,4,13), rr=shuffle(pr.map(p=>p[1]));
     c.ws.push({t:'서로 어울리는 낱말끼리 연결하세요.',h:`<div class="match">${pr.map((p,i)=>`<div class="l">${p[0]} <i class="dot"></i></div><div></div><div class="r"><i class="dot"></i> ${rr[i]}</div>`).join('')}</div>`,a:'정답: '+pr.map(p=>p[0]+'-'+p[1]).join(', '),say:'함께 쓰는 물건끼리 선으로 이어 주세요. 바늘과 실처럼요.'});
-    c.tvq=sample(CHO_WORDS,6).map(([w,cat])=>({q:`<span style="letter-spacing:.3em">${cho(w)}</span>`,hint:cat+' 이름이에요',a:w}));
-    c.shout=sample(PROVERB,6).map(p=>({q:p[0]+' …?',a:p[1]}));
-    c.tvq2=sample(PAIRS,6).map(p=>({q:`${p[0]}와(과) 함께 쓰는 것은?`,a:p[1]}));
+    c.tvq=rot(CHO_WORDS,QN(),14).map(([w,cat])=>({q:`<span style="letter-spacing:.3em">${cho(w)}</span>`,hint:cat+' 이름이에요',a:w}));
+    c.shout=rot(PROVERB,QN(),15).map(p=>({q:p[0]+' …?',a:p[1]}));
+    c.tvq2=rot(PAIRS,QN(),16).map(p=>({q:`${p[0]}와(과) 함께 쓰는 것은?`,a:p[1]}));
   }
   if(DAY===2){ // 수 미술·창의력
-    const scene=(weekKey(d)%2)?ART_B:ART_A; c.art=scene;
+    const scene=ARTS[NWK%ARTS.length]; c.art=scene;
     c.ws.push({t:scene.steps[0].t,h:'',art:true,a:scene.steps[0].a,say:scene.steps[0].say});
     c.ws.push({t:scene.steps[1].t,h:'',art:true,a:scene.steps[1].a,say:scene.steps[1].say});
     c.ws.push({t:scene.steps[2].t,h:'',art:true,a:scene.steps[2].a,say:scene.steps[2].say});
-    c.tvq=sample(COLORS,6).map(x=>({q:`${x[0]}는 무슨 색일까요?`,a:x[1]}));
-    c.shout=sample(PROVERB,6).map(p=>({q:p[0]+' …?',a:p[1]}));
-    c.tvq2=[{q:'빨강과 노랑을 섞으면?',a:'주황색'},{q:'파랑과 노랑을 섞으면?',a:'초록색'},{q:'빨강과 파랑을 섞으면?',a:'보라색'},{q:'흰색과 빨강을 섞으면?',a:'분홍색'},{q:'무지개는 몇 가지 색일까요?',a:'일곱 가지'}];
+    c.tvq=rot(COLORS,QN(),21).map(x=>({q:`${x[0]}는 무슨 색일까요?`,a:x[1]}));
+    c.shout=rot(PROVERB,QN(),22).map(p=>({q:p[0]+' …?',a:p[1]}));
+    c.tvq2=rot(MIXQ,QN(),23).map(x=>({q:x[0],a:x[1]}));
   }
   if(DAY===3){ // 목 수리·생활계산
     const tgt=1+Math.floor(R()*9); const cells=[]; let n=0; for(let i=0;i<30;i++){ let v=Math.floor(R()*10); if(v===tgt) n++; cells.push(v); } if(n<4){ for(let k=0;k<5;k++){ cells[Math.floor(R()*30)]=tgt; } n=cells.filter(v=>v===tgt).length; }
     c.ws.push({t:`숫자 ${tgt}을(를) 모두 찾아 동그라미 하세요. 몇 개인가요? <span class="box"></span> 개`,h:`<div class="numgrid">${cells.map(v=>`<span>${v}${v===tgt?'<span class="ans">◎</span>':''}</span>`).join('')}</div>`,a:`정답: ${n}개`,say:`숫자 ${tgt}을 모두 찾아 동그라미 하고, 몇 개인지 세어 적어 주세요.`});
-    const cn=sample(ICN,3).map(k=>[k,2+Math.floor(R()*6)]);
+    const cn=rot(ICN,3,31).map(k=>[k,2+Math.floor(R()*6)]);
     c.ws.push({t:'그림의 개수를 세어 네모 칸에 쓰세요.',h:`<div class="row">${cn.map(([k,v])=>`<div style="text-align:center"><div class="cnt">${Array.from({length:v},()=>ico(k,'','sm')).join('')}</div><div style="font-size:16pt;font-weight:700;margin-top:2mm">${k} <span class="box"></span> 개 <span class="ans">${v}</span></div></div>`).join('')}</div>`,a:'정답: '+cn.map(x=>x[0]+' '+x[1]).join(', '),say:'그림이 몇 개씩 있는지 세어 네모 칸에 숫자를 써 주세요.'});
-    const it=sample(SHOP,3), tot=it.reduce((s,x)=>s+x[1],0);
+    const it=rot(SHOP,3,32), tot=it.reduce((s,x)=>s+x[1],0);
     c.ws.push({t:'시장에서 세 가지를 샀어요. 모두 얼마일까요?',h:`<div class="shop"><div class="items">${it.map(x=>`<div>${x[0]}<br><b>${won(x[1])}</b></div>`).join('')}</div><div style="text-align:center">합계 : <span class="blank" style="min-width:45mm">　</span> 원 <span class="ans">${won(tot)}</span></div></div>`,a:'정답: '+won(tot),say:'세 가지 물건 값을 모두 더해 보세요. 합계를 빈칸에 적어 주세요.'});
-    c.tvq=Array.from({length:6},()=>{ const a=2+Math.floor(R()*8), b=1+Math.floor(R()*8); return R()<.6?{q:`${a} + ${b} = ?`,a:String(a+b)}:{q:`${a+b} - ${b} = ?`,a:String(a)}; });
-    c.shout=[{q:'일주일은 며칠?',a:'7일'},{q:'1년은 몇 달?',a:'12달'},{q:'하루는 몇 시간?',a:'24시간'},{q:'1시간은 몇 분?',a:'60분'},{q:'천 원짜리 열 장은?',a:'만 원'},{q:'손가락은 모두 몇 개?',a:'10개'}];
-    c.tvq2=sample(SHOP,5).map(x=>({q:`${x[0]} 두 개는 얼마?`,a:won(x[1]*2)}));
+    c.tvq=Array.from({length:QN()},()=>{ const a=2+Math.floor(R()*8), b=1+Math.floor(R()*8); return R()<.6?{q:`${a} + ${b} = ?`,a:String(a+b)}:{q:`${a+b} - ${b} = ?`,a:String(a)}; });
+    c.shout=rot(LIFEQ,QN(),33).map(x=>({q:x[0],a:x[1]}));
+    c.tvq2=rot(SHOP,QN(),34).map(x=>({q:`${x[0]} 두 개는 얼마?`,a:won(x[1]*2)}));
   }
   if(DAY===4){ // 금 음악·회상
-    const od=sample(OLD,3);
+    const od=rot(OLD,3,41);
     c.ws.push({t:'설명에 맞는 옛날 물건 이름을 연결하세요.',h:`<div class="match" style="width:100%;grid-template-columns:1fr 18mm auto">${(()=>{ const rr=shuffle(od.map(x=>x[0])); return od.map((x,i)=>`<div class="l" style="font-size:15pt">${x[1]} <i class="dot"></i></div><div></div><div class="r"><i class="dot"></i> ${rr[i]}</div>`).join(''); })()}</div>`,a:'정답: '+od.map(x=>x[0]).join(', '),say:'옛날에 쓰던 물건들이에요. 설명을 읽고 알맞은 이름과 선으로 이어 주세요.'});
-    const sg=sample(SONGS2,3);
+    const sg=rot(SONGS2,3,42);
     c.ws.push({t:'노래 제목을 완성하세요. 알맞은 말에 동그라미 하세요.',h:`<div class="words c1">${sg.map(s=>`<div>“${s[0]}” <span class="small-opts">( ${shuffle(s[2]).join(' / ')} )</span><span class="ans"> → ${s[1]}</span></div>`).join('')}</div>`,a:'정답: '+sg.map(s=>s[1]).join(', '),say:'우리가 즐겨 부르던 노래 제목이에요. 동그라미 자리에 들어갈 말을 골라 주세요.'});
-    const rq=pick(RECALL);
+    const rq=rot(RECALL,1,43)[0];
     c.ws.push({t:'추억을 떠올려 적어 보세요. '+rq,h:`<div class="lines"><div></div><div></div><div></div></div>`,a:'자유롭게 쓰기 · 발표하기',say:rq+' 생각나는 대로 짧게 적어 보시고, 이웃 분과 이야기도 나눠 보세요.'});
     c.recall=rq;
-    c.tvq=sample(SONGS2,Math.min(6,SONGS2.length)).map(s=>({q:`“${s[0]}”`,choices:shuffle(s[2]),a:s[1]}));
-    c.shout=sample(OLD,6).map(x=>({q:x[1]+'?',a:x[0]}));
-    c.tvq2=sample(RECALL,5).map(x=>({q:x,a:'함께 이야기해요'}));
+    c.tvq=rot(SONGS2,QN(),44).map(s=>({q:`“${s[0]}”`,choices:shuffle(s[2]),a:s[1]}));
+    c.shout=rot(OLD,QN(),45).map(x=>({q:x[1]+'?',a:x[0]}));
+    c.tvq2=rot(RECALL,QN(),46).map(x=>({q:x,a:'함께 이야기해요'}));
   }
+  c.talk=rot(TALK,MIN>=120?3:2,50+DAY);
+  { const a=[3,4,5][Math.floor(R()*3)], seq=[]; for(let i=0;i<10;i++) seq.push(1+Math.floor(R()*20)); if(!seq.some(v=>v%a===0)) seq[3]=a*2; c.clap={a,seq}; }
   c.ws.push({mood:true,t:'오늘의 기분에 표시하세요.',say:'오늘 수업 어떠셨나요? 지금 기분에 맞는 얼굴에 동그라미 해 주세요.'});
   C=c; return c;
 }
@@ -303,6 +359,29 @@ const ART_B={name:'꽃병과 과일',svg:`<svg viewBox="0 0 600 430"><rect x="4"
  legend:[[1,'꽃병','파란색'],[2,'꽃','빨간색'],[3,'꽃','노란색'],[4,'사과','빨간색'],[5,'귤','주황색'],[6,'식탁','갈색'],[7,'창문','하늘색'],[8,'벽','연두색']],
  steps:[{t:'1번 꽃병과 2번, 3번 꽃을 색칠하세요.',a:'1 파란색 · 2 빨간색 · 3 노란색',say:'1번 꽃병은 파란색, 2번 꽃은 빨간색, 3번 꽃은 노란색으로 칠해 주세요.'},{t:'4번 사과와 5번 귤을 색칠하세요.',a:'4 빨간색 · 5 주황색',say:'4번 사과는 빨간색, 5번 귤은 주황색으로 칠해요.'},{t:'6번 식탁, 7번 창문, 8번 벽을 색칠하세요.',a:'6 갈색 · 7 하늘색 · 8 연두색',say:'6번 식탁은 갈색, 7번 창문은 하늘색, 8번 벽은 연두색으로 칠해 완성해요.'}]};
 
+const ART_C={name:'바다와 돛단배',svg:`<svg viewBox="0 0 600 430"><rect x="4" y="4" width="592" height="230" rx="10"/><text x="20" y="30">7</text>
+<circle cx="110" cy="80" r="40"/><text x="104" y="86">1</text>
+<path d="M4 234h592v120H4z"/><text x="30" y="300">6</text>
+<path d="M4 354h592v72H4z"/><text x="30" y="405">8</text>
+<path d="M300 70v150"/><path d="M300 80l90 130h-90z"/><text x="325" y="185">2</text><path d="M296 95l-70 115h70z"/><text x="268" y="190">3</text>
+<path d="M200 225h200l-30 40H230z"/><text x="295" y="252">4</text>
+<path d="M440 300c20-18 50-18 70 0-20 18-50 18-70 0zM510 300l22-14v28z"/><text x="468" y="306" style="font-size:12px">5</text>
+<path d="M110 320c20-18 50-18 70 0-20 18-50 18-70 0zM180 320l22-14v28z"/><text x="138" y="326" style="font-size:12px">5</text>
+<path d="M470 60c10-15 40-15 50 0 15-5 25 10 15 20h-70c-10-5-5-20 5-20z"/></svg>`,
+ legend:[[1,'해','노란색'],[2,'큰 돛','빨간색'],[3,'작은 돛','주황색'],[4,'배','갈색'],[5,'물고기','분홍색'],[6,'바다','파란색'],[7,'하늘','하늘색'],[8,'모래','노란색']],
+ steps:[{t:'1번 해와 2번, 3번 돛을 색칠하세요.',a:'1 노란색 · 2 빨간색 · 3 주황색',say:'1번 해는 노란색, 2번 큰 돛은 빨간색, 3번 작은 돛은 주황색으로 칠해 주세요.'},{t:'4번 배와 5번 물고기를 색칠하세요.',a:'4 갈색 · 5 분홍색',say:'4번 배는 갈색, 5번 물고기는 분홍색으로 칠해요.'},{t:'6번 바다, 7번 하늘, 8번 모래를 색칠하세요.',a:'6 파란색 · 7 하늘색 · 8 노란색',say:'6번 바다는 파란색, 7번 하늘은 하늘색, 8번 모래는 노란색으로 칠해 완성해요.'}]};
+const ART_D={name:'화분과 나비',svg:`<svg viewBox="0 0 600 430"><rect x="4" y="4" width="592" height="422" rx="10"/><text x="20" y="30">8</text>
+<path d="M4 330h592v96H4z"/><text x="30" y="400">7</text>
+<path d="M220 330l-20-90h200l-20 90z"/><text x="295" y="295">1</text><rect x="190" y="225" width="220" height="20"/>
+<path d="M300 225V110M300 180c-40-10-60-40-60-60 30 0 55 20 60 50M300 160c40-10 60-40 60-60-30 0-55 20-60 50"/><text x="262" y="140" style="font-size:12px">2</text><text x="330" y="125" style="font-size:12px">2</text>
+<circle cx="300" cy="85" r="18"/><text x="294" y="91">4</text>
+<circle cx="300" cy="55" r="16"/><circle cx="330" cy="85" r="16"/><circle cx="270" cy="85" r="16"/><circle cx="300" cy="115" r="14"/><text x="295" y="60" style="font-size:12px">3</text><text x="326" y="90" style="font-size:12px">3</text><text x="264" y="90" style="font-size:12px">3</text>
+<path d="M480 150c-30-40-70-20-55 15 10 20 40 15 55-15zM480 150c30-40 70-20 55 15-10 20-40 15-55-15z"/><text x="447" y="160">5</text><text x="505" y="160">5</text><path d="M480 135v40"/><text x="474" y="200" style="font-size:12px">6</text>
+<path d="M110 220c-20-25-45-12-35 10 6 12 25 10 35-10zM110 220c20-25 45-12 35 10-6 12-25 10-35-10z"/><text x="88" y="228" style="font-size:12px">5</text><text x="125" y="228" style="font-size:12px">5</text></svg>`,
+ legend:[[1,'화분','갈색'],[2,'잎','초록색'],[3,'꽃잎','분홍색'],[4,'꽃 가운데','노란색'],[5,'나비 날개','보라색'],[6,'나비 몸','검은색'],[7,'탁자','주황색'],[8,'벽','하늘색']],
+ steps:[{t:'1번 화분과 2번 잎을 색칠하세요.',a:'1 갈색 · 2 초록색',say:'1번 화분은 갈색, 2번 잎은 초록색으로 칠해 주세요.'},{t:'3번 꽃잎, 4번 꽃 가운데, 5번·6번 나비를 색칠하세요.',a:'3 분홍색 · 4 노란색 · 5 보라색 · 6 검은색',say:'3번 꽃잎은 분홍색, 4번 꽃 가운데는 노란색, 5번 나비 날개는 보라색, 6번 나비 몸은 검은색으로 칠해요.'},{t:'7번 탁자와 8번 벽을 색칠하세요.',a:'7 주황색 · 8 하늘색',say:'마지막으로 7번 탁자는 주황색, 8번 벽은 하늘색으로 칠해 완성해요.'}]};
+const ARTS=[ART_A,ART_B,ART_C,ART_D];
+
 /* ===================== 학습지 그리기 ===================== */
 function sheetHTML(c,hl){
   const [dn,sub]=DAYS[c.day];
@@ -314,20 +393,22 @@ function sheetHTML(c,hl){
   }).join('');
   return `<div class="sheet"><div class="sh-head"><div><h2>${dn}요일 ${sub.split('·')[0]}교실<small>${sub}</small></h2><div class="sh-date">${dateLabel(c.date)}</div></div><div class="nm">이름<span></span></div></div>${qs}<div class="sh-foot">시니어 캠퍼스 숲</div></div>`;
 }
-function renderPaper(){ build(); document.getElementById('paper').innerHTML=sheetHTML(C); }
+function fitSheet(){ const w=window.innerWidth, px=210*96/25.4; document.documentElement.style.setProperty('--sz', w<=760?Math.min(1,(w-20)/px).toFixed(3):'1'); }
+window.addEventListener('resize',fitSheet); fitSheet();
+function renderPaper(){ build(); document.getElementById('paper').innerHTML=sheetHTML(C); fitSheet(); }
 function toggleAns(){ document.body.classList.toggle('show-ans'); document.getElementById('ansbtn').textContent=document.body.classList.contains('show-ans')?'정답 숨기기':'정답 보기'; }
 
 /* ===================== 수업 진행표 ===================== */
 const PLANS={
- 60:[['intro',5],['warm',5],['tvq',5],['ws0',8],['ws1',8],['break',5],['ws2',8],['shout',6],['ws3',5],['close',5]],
- 90:[['intro',10],['warm',10],['tvq',10],['ws0',10],['ws1',10],['break',10],['ws2',10],['shout',10],['ws3',5],['close',5]],
- 120:[['intro',10],['warm',15],['tvq',15],['ws0',10],['ws1',10],['break',10],['tvq2',10],['ws2',10],['break',10],['shout',10],['ws3',5],['close',5]]};
-const NAMES={intro:['인사 · 날짜 · 날씨 이야기','TV'],warm:['두뇌 준비 운동','TV'],tvq:['TV 퀴즈','TV'],tvq2:['TV 퀴즈 2','TV'],ws0:['학습지 1번 활동','TV + 학습지'],ws1:['학습지 2번 활동','TV + 학습지'],ws2:['학습지 3번 활동','TV + 학습지'],ws3:['학습지 4번 · 오늘의 기분','TV + 학습지'],break:['휴식 · 음악 감상','TV'],shout:['함께 외치는 퀴즈','TV'],close:['마무리 인사','TV']};
+ 60:[['intro',5],['warm',5],['tvq',8],['ws0',8],['ws1',8],['break',5],['ws2',8],['shout',6],['ws3',4],['close',3]],
+ 90:[['intro',10],['warm',10],['tvq',10],['ws0',10],['ws1',10],['break',8],['ws2',10],['talk',8],['shout',8],['ws3',4],['close',2]],
+ 120:[['intro',10],['warm',10],['tvq',10],['ws0',10],['ws1',10],['break',8],['tvq2',10],['ws2',10],['clap',10],['break',7],['talk',10],['shout',8],['ws3',4],['close',3]]};
+const NAMES={intro:['인사 · 날짜 · 날씨 이야기','TV'],warm:['두뇌 준비 운동','TV'],tvq:['TV 퀴즈','TV'],tvq2:['TV 퀴즈 2','TV'],ws0:['학습지 1번 활동','TV + 학습지'],ws1:['학습지 2번 활동','TV + 학습지'],ws2:['학습지 3번 활동','TV + 학습지'],ws3:['학습지 4번 · 오늘의 기분','TV + 학습지'],break:['휴식 · 음악 감상','TV'],talk:['이야기 나누기','TV · 발표'],clap:['369 박수 게임','TV · 손뼉'],shout:['함께 외치는 퀴즈','TV'],close:['마무리 인사','TV']};
 function quizName(){ return ['그림 기억력 퀴즈','초성 낱말 퀴즈','색깔 퀴즈','계산 퀴즈','노래 제목 퀴즈'][DAY]; }
 function renderPlan(){
   build(); const p=PLANS[MIN];
   document.getElementById('plan-title').textContent=`${DAYS[DAY][0]}요일 · ${DAYS[DAY][1]} · ${MIN}분 수업 (${dateLabel(C.date)})`;
-  document.getElementById('plan-body').innerHTML=p.map(([k,m])=>{ let n=NAMES[k][0]; if(k==='tvq') n=quizName(); if(k.startsWith('ws')&&k!=='ws3'){ const w=C.ws[+k[2]]; n+=' — '+w.t.replace(/<[^>]+>/g,''); } return `<tr><td><b>${m}분</b></td><td>${n}</td><td>${NAMES[k][1]}</td></tr>`; }).join('')+`<tr><td><b>${MIN}분</b></td><td></td><td><b>A4 1장</b></td></tr>`;
+  document.getElementById('plan-body').innerHTML=p.map(([k,m])=>{ let n=NAMES[k][0]; if(k==='tvq') n=quizName()+` (${QN()}문제)`; if(k==='tvq2') n+=` (${QN()}문제)`; if(k==='warm') n+=` (${({60:4,90:6,120:8})[MIN]}가지)`; if(k==='shout') n+=` (${QN()}문제)`; if(k==='talk') n+=' — '+C.talk.join(' / '); if(k.startsWith('ws')&&k!=='ws3'){ const w=C.ws[+k[2]]; n+=' — '+w.t.replace(/<[^>]+>/g,''); } return `<tr><td><b>${m}분</b></td><td>${n}</td><td>${NAMES[k][1]}</td></tr>`; }).join('')+`<tr><td><b>${MIN}분</b></td><td></td><td><b>A4 1장</b></td></tr>`;
 }
 
 /* ===================== TV 수업 ===================== */
@@ -338,11 +419,11 @@ function cardsFor(k,mins){
   if(k==='intro'){
     out.push({lab:'반갑습니다',h:'어르신들, 안녕하세요!',p:'시니어 캠퍼스 숲 인지교실에 오신 것을 환영합니다.',say:'어르신들, 안녕하세요! 오늘도 반갑습니다. 시니어 캠퍼스 숲 인지교실을 시작하겠습니다.'});
     out.push({lab:'오늘은 며칠일까요?',h:dateLabel(d),p:'다 함께 소리 내어 읽어 볼까요?',say:`오늘은 ${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일입니다. 다 함께 소리 내어 읽어 볼까요?`});
-    out.push({lab:'지금은 어떤 계절?',h:`지금은 <span style="color:var(--g)">${season}</span>입니다`,p:`${season}에 생각나는 음식이나 풍경을 이야기해 보세요.`,say:`지금은 ${season}입니다. ${season} 하면 어떤 음식이나 풍경이 떠오르시나요?`});
-    out.push({lab:'오늘의 날씨',h:'창밖을 볼까요?<br>오늘 날씨는 어떤가요?',p:'맑음 · 흐림 · 비 · 눈 — 손을 들고 말씀해 주세요.',say:'창밖을 한번 볼까요? 오늘 날씨는 맑은가요, 흐린가요? 손을 들고 말씀해 주세요.'});
+    if(MIN>60) out.push({lab:'지금은 어떤 계절?',h:`지금은 <span style="color:var(--g)">${season}</span>입니다`,p:`${season}에 생각나는 음식이나 풍경을 이야기해 보세요.`,say:`지금은 ${season}입니다. ${season} 하면 어떤 음식이나 풍경이 떠오르시나요?`});
+    if(MIN>60) out.push({lab:'오늘의 날씨',h:'창밖을 볼까요?<br>오늘 날씨는 어떤가요?',p:'맑음 · 흐림 · 비 · 눈 — 손을 들고 말씀해 주세요.',say:'창밖을 한번 볼까요? 오늘 날씨는 맑은가요, 흐린가요? 손을 들고 말씀해 주세요.'});
     out.push({lab:'오늘의 수업',h:`${DAYS[DAY][0]}요일은 <span style="color:var(--g)">${DAYS[DAY][1]}</span> 시간`,p:'앞에 있는 학습지와 연필을 준비해 주세요.',say:`${DAYS[DAY][0]}요일은 ${DAYS[DAY][1]} 시간입니다. 앞에 있는 종이와 연필을 준비해 주세요.`});
   }
-  if(k==='warm'){ sample(EXER,8).forEach((e,i)=>out.push({lab:`두뇌 체조 ${i+1}`,h:e[0],p:e[1],say:e[0]+'. '+e[1]})); }
+  if(k==='warm'){ rot(EXER,({60:4,90:6,120:8})[MIN],60+DAY).forEach((e,i)=>out.push({lab:`두뇌 체조 ${i+1}`,h:e[0],p:e[1],say:e[0]+'. '+e[1]})); }
   if(k==='tvq'||k==='tvq2'){
     const qs=k==='tvq'?C.tvq:C.tvq2;
     qs.forEach((q,i)=>{
@@ -353,6 +434,9 @@ function cardsFor(k,mins){
     });
   }
   if(k==='shout'){ C.shout.forEach((q,i)=>out.push({lab:`함께 외치는 퀴즈 ${i+1}`,h:q.q,a:q.a,say:q.q.replace(/…\?|\?/g,'')+'. 다 함께 크게 외쳐 볼까요?',reveal:true})); }
+  if(k==='talk'){ C.talk.forEach((q,i)=>out.push({lab:`이야기 나누기 ${i+1}`,h:q,p:'한 분씩 돌아가며 짧게 말씀해 주세요. 정답은 없어요!',say:q+' 한 분씩 돌아가며 말씀해 주세요.'})); }
+  if(k==='clap'){ const {a,seq}=C.clap; out.push({lab:'박수 게임',h:`${a}의 배수가 나오면 <span style="color:var(--g)">짝!</span>`,p:`${a}, ${a*2}, ${a*3} … 이런 숫자가 나오면 손뼉을 한 번 쳐요.`,say:`박수 게임을 해 볼까요? ${a}의 배수, 그러니까 ${a}, ${a*2}, ${a*3} 같은 숫자가 나오면 손뼉을 짝 쳐 주세요.`,w:1.5});
+    seq.forEach((v,i)=>out.push({lab:`박수 게임 ${i+1}`,h:`<span style="font-size:1.8em">${v}</span>`,a:v%a===0?'짝! 👏':'가만히 ✋',say:String(v),reveal:true,w:.6})); }
   if(k==='break'){ out.push({lab:'쉬어 가는 시간',h:'잠시 쉬어 갈까요?',p:'물 한 모금 드시고, 음악을 들으며 어깨를 쉬어 주세요.',say:'잠시 쉬어 가겠습니다. 물 한 모금 드시고 음악을 들으며 편히 쉬세요.',music:true}); }
   if(k==='close'){ out.push({lab:'오늘 수업 끝',h:'오늘도 정말 잘하셨습니다! 👏',p:'옆 분과 서로 박수를 쳐 드릴까요? 다음 시간에 또 만나요.',say:'오늘도 정말 잘하셨습니다. 옆에 계신 분과 서로 박수를 쳐 주세요. 다음 시간에 또 만나요!'}); }
   if(k.startsWith('ws')){
@@ -372,22 +456,32 @@ function tvStart(){
   document.getElementById('tv').classList.add('on'); try{ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }catch(e){}
   showCard(); clearInterval(T.timer); T.timer=setInterval(tick,1000); updClock();
 }
-function tvEnd(){ clearInterval(T.timer); speechSynthesis.cancel(); document.getElementById('bgm').pause(); document.getElementById('tv').classList.remove('on'); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} }
+function tvEnd(){ clearInterval(T.timer); stopVoice(); document.getElementById('bgm').pause(); document.getElementById('tv').classList.remove('on'); try{ document.fullscreenElement&&document.exitFullscreen(); }catch(e){} }
 function tvFull(){ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} }
-function tvVoice(){ T.voice=!T.voice; document.getElementById('tv-vbtn').textContent=T.voice?'🔊 음성 켜짐':'🔇 음성 꺼짐'; if(!T.voice) speechSynthesis.cancel(); }
-function tvPause(){ T.paused=!T.paused; document.getElementById('tv-pause').textContent=T.paused?'▶ 계속':'❚❚ 일시정지'; if(T.paused) speechSynthesis.pause(); else speechSynthesis.resume(); }
+function tvVoice(){ T.voice=!T.voice; document.getElementById('tv-vbtn').textContent=T.voice?'🔊 음성 켜짐':'🔇 음성 꺼짐'; if(!T.voice) stopVoice(); }
+function tvPause(){ T.paused=!T.paused; document.getElementById('tv-pause').textContent=T.paused?'▶ 계속':'❚❚ 일시정지'; if(T.paused){ speechSynthesis.pause(); AU&&AU.pause(); } else { speechSynthesis.resume(); AU&&AU.play().catch(()=>{}); } }
 function tvAns(){ T.showA=true; drawCard(true); }
 function tvNext(){ const s=T.steps[T.si]; if(T.ci<s.cards.length-1){ T.ci++; } else if(T.si<T.steps.length-1){ T.si++; T.ci=0; } else return; showCard(); }
 function tvPrev(){ if(T.ci>0) T.ci--; else if(T.si>0){ T.si--; T.ci=T.steps[T.si].cards.length-1; } showCard(); }
 /* 밝고 귀여운 여성 목소리: 한국어 여성 음성을 우선 고르고 톤을 살짝 올립니다 */
 const FEMALE=/SunHi|Sun-Hi|Heami|Yuna|Seoyeon|Jimin|JiMin|Yujin|Seohyun|SoonBok|Google 한국|female|여성|여자/i, MALE=/InJoon|Hyunsu|BongJin|GookMin|Minsu|male|남성|남자/i;
 function koVoices(){ return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^ko/i.test(v.lang)); }
-function pickVoice(){ const vs=koVoices(); let sel=''; try{ sel=localStorage.getItem('sup-class-voice')||''; }catch(e){}
+function pickVoice(){ const vs=koVoices(); let sel=voiceMode();
   return vs.find(v=>v.name===sel) || vs.find(v=>/SunHi/i.test(v.name)&&/Online|Natural/i.test(v.name)) || vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))) || vs.find(v=>!MALE.test(v.name)) || vs[0]; }
-function speak(t){ if(!T.voice||!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; const v=pickVoice(); if(v) u.voice=v;
-  u.pitch=1.35; u.rate=.95; u.volume=1; speechSynthesis.speak(u); }
-function fillVoices(){ const s=document.getElementById('vsel'); if(!s) return; const vs=koVoices(), cur=pickVoice();
-  s.innerHTML=vs.length?vs.map(v=>`<option ${cur&&v.name===cur.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''}</option>`).join(''):'<option>이 기기에 한국어 음성이 없어요</option>'; }
+let AU=null, AUQ=[], AUID=0;
+function voiceMode(){ try{ return localStorage.getItem('sup-class-voice')||'__cute'; }catch(e){ return '__cute'; } }
+function stopVoice(){ AUID++; AUQ=[]; if(AU){ try{AU.pause();}catch(e){} AU=null; } if(window.speechSynthesis) speechSynthesis.cancel(); }
+function chunks(s){ const out=[]; s.split(/(?<=[.!?。])\s+/).forEach(x=>{ while(x.length>150){ const k=x.lastIndexOf(' ',150)>40?x.lastIndexOf(' ',150):150; out.push(x.slice(0,k)); x=x.slice(k).trim(); } if(x.trim()) out.push(x.trim()); }); return out; }
+function cuteSpeak(s){ const id=++AUID; AUQ=chunks(s); const next=()=>{ if(id!==AUID||!AUQ.length) return; const q=AUQ.shift();
+  const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&ttsspeed=1&q='+encodeURIComponent(q));
+  a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false; a.playbackRate=1.13; a.volume=1; AU=a;
+  a.onended=next; a.onerror=()=>{ if(id!==AUID) return; AUQ=[]; deviceSpeak(s); };
+  a.play().catch(()=>{ if(id===AUID){ AUQ=[]; deviceSpeak(s); } }); }; next(); }
+function speak(t){ if(!T.voice) return; stopVoice(); const s=t.replace(/<[^>]+>/g,''); if(!s.trim()) return; if(voiceMode()==='__cute') cuteSpeak(s); else deviceSpeak(s); }
+function deviceSpeak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; const v=pickVoice(); if(v) u.voice=v;
+  u.pitch=1.5; u.rate=1; u.volume=1; speechSynthesis.speak(u); }
+function fillVoices(){ const s=document.getElementById('vsel'); if(!s) return; const vs=koVoices(), cur=pickVoice(), md=voiceMode();
+  s.innerHTML=`<option value="__cute" ${md==='__cute'?'selected':''}>밝고 귀여운 여자 목소리 (추천)</option>`+vs.map(v=>`<option ${md!=='__cute'&&cur&&v.name===cur.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''} · 기기 음성</option>`).join(''); }
 if(window.speechSynthesis) speechSynthesis.onvoiceschanged=fillVoices;
 function showCard(){ const c=T.steps[T.si].cards[T.ci]; T.cardLeft=c.sec; T.showA=false; drawCard(); speak(c.say||''); const a=document.getElementById('bgm'); if(c.music){ a.volume=.5; a.currentTime=0; a.play().catch(()=>{}); } else a.pause(); }
 function drawCard(){
