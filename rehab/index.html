@@ -1101,6 +1101,7 @@ html.a11y-dark .a11y{filter:invert(1) hue-rotate(180deg)}
  @keyframes popin2{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}}
 .bgm-fab{position:relative;width:52px;height:52px;margin:0 6px 0 0;border-radius:50%;border:0;background:#F6F1E6;color:#42352B;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;line-height:1}
 .bgm-fab svg{width:18px;height:18px}.bgm-fab span{font-size:10px;font-weight:800}
+.cls-fab{text-decoration:none;margin-bottom:8px}
 .bgm-fab.on{background:#587B35;color:#fff}
 .bgm-fab.on svg{display:none}
 .bgm-eq{display:none;gap:2px;align-items:flex-end;height:16px;margin-bottom:1px}
@@ -2290,6 +2291,7 @@ td.l,th.l{text-align:left}
     <a href="#daycare-rehab" onclick="return popLink(event)" draggable="false"><img draggable="false" src="img/popup_rehab.jpg?v=3" alt="재활 특화 프리미엄 데이케어 - 일상의 회복을 설계하다. 물리치료사 상주, 맞춤형 신체활동, 인지재활 프로그램"></a>
     <div class="pop-ft"><button onclick="popClose(1)"><span class="pl">오늘 하루 보지 않기</span><span class="ps">오늘 안 보기</span></button><button onclick="popClose()">닫기 ✕</button></div>
   </div>
+  <a class="bgm-fab cls-fab" href="/class/" target="_blank" rel="noopener" title="시니어 캠퍼스 숲 인지교실" aria-label="클래스 (인지교실) 바로가기"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>클래스</span></a>
   <button class="bgm-fab" id="bgm-fab" onclick="bgmToggle()" aria-label="배경음악 켜기/끄기 (ESC로 끄기)" title="배경음악 (ESC로 끄기)"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg><span id="bgm-lb">음악</span><i class="bgm-eq"><b></b><b></b><b></b></i></button>
   <audio id="bgm" src="img/bgm_healing.mp3" loop preload="auto"></audio>
   <button class="inq-fab" onclick="openInquiry()" aria-label="상담 문의 남기기"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>상담<br>문의</span></button>
