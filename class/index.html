@@ -98,7 +98,13 @@ body.show-ans .anskey{display:block}
 .tv-card p{font-size:clamp(26px,2.8vw,46px);line-height:1.5;margin:0;word-break:keep-all;color:#5A4D42}
 .tv-card .ch{display:flex;justify-content:center;gap:40px;margin-top:34px;flex-wrap:wrap}
 .tv-card .ch div{min-width:220px;padding:22px 34px;border-radius:24px;background:#fff;border:4px solid #E2D9C8;font-size:clamp(30px,3.4vw,58px);font-weight:900}
-.tv-card .ch div.ok{border-color:var(--g);background:#EEF2E6;color:var(--gd)}
+.tv-card .ch div.ok{border-color:var(--g);background:var(--g);color:#fff;transform:scale(1.08);box-shadow:0 8px 24px rgba(88,123,53,.35)}
+.tv-card .ch div.ok::before{content:'✔ '}
+.tv-card .ch div{transition:.25s}
+.tv-card .big-a{animation:pop .4s ease}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.tv-ctl button:disabled{opacity:.35;cursor:default}
+.tv-ws.sa .ans{display:inline}
+.tv-msg{position:absolute;left:50%;top:24px;transform:translateX(-50%);background:var(--br);color:#fff;font-size:22px;font-weight:700;padding:12px 26px;border-radius:999px;z-index:5}
 .tv-card .big-a{margin-top:30px;font-size:clamp(44px,5vw,90px);font-weight:900;color:var(--g)}
 .tv-card .icons{display:flex;justify-content:center;gap:50px;margin:20px 0}
 .tv-card .icons svg{width:clamp(110px,11vw,200px);height:clamp(110px,11vw,200px);stroke:var(--br);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -206,7 +212,7 @@ body.show-ans .anskey{display:block}
   <div class="tv-top"><div class="tt" id="tv-tt"></div><div class="clock" id="tv-clock"></div></div>
   <div class="tv-prog"><i id="tv-bar"></i></div>
   <div class="tv-main" id="tv-main"></div>
-  <div class="tv-ctl"><button onclick="tvPrev()">◀ 이전</button><button class="pri" id="tv-pause" onclick="tvPause()">❚❚ 일시정지</button><button onclick="tvNext()">다음 ▶</button><span class="stp" id="tv-step"></span><button onclick="tvAns()">정답 공개</button><button onclick="tvVoice()" id="tv-vbtn">🔊 음성 켜짐</button><button onclick="tvFull()">전체화면</button><button onclick="tvEnd()">종료</button></div>
+  <div class="tv-ctl"><button onclick="tvPrev()">◀ 이전</button><button class="pri" id="tv-pause" onclick="tvPause()">❚❚ 일시정지</button><button onclick="tvNext()">다음 ▶</button><span class="stp" id="tv-step"></span><button onclick="tvAns()" id="tv-ans">정답 공개</button><button onclick="tvVoice()" id="tv-vbtn">🔊 음성 켜짐</button><button onclick="tvFull()">전체화면</button><button onclick="tvEnd()">종료</button></div>
 </div>
 <audio id="bgm" src="/img/bgm_healing.mp3" loop></audio>
 
@@ -507,7 +513,7 @@ function tvEnd(){ clearInterval(T.timer); stopVoice(); document.getElementById('
 function tvFull(){ try{ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }catch(e){} }
 function tvVoice(){ T.voice=!T.voice; document.getElementById('tv-vbtn').textContent=T.voice?'🔊 음성 켜짐':'🔇 음성 꺼짐'; if(!T.voice) stopVoice(); }
 function tvPause(){ T.paused=!T.paused; document.getElementById('tv-pause').textContent=T.paused?'▶ 계속':'❚❚ 일시정지'; if(T.paused){ speechSynthesis.pause(); AU&&AU.pause(); } else { speechSynthesis.resume(); AU&&AU.play().catch(()=>{}); } }
-function tvAns(){ T.showA=true; drawCard(true); }
+function tvAns(){ const c=T.steps[T.si].cards[T.ci]; if(!c.a){ const m=document.getElementById('tv-main'); const d=document.createElement('div'); d.className='tv-msg'; d.textContent='이 화면은 정답이 없는 활동이에요'; m.appendChild(d); setTimeout(()=>d.remove(),1800); return; } if(T.showA) return; T.showA=true; drawCard(true); speak('정답은 '+String(c.a).replace(/<[^>]+>/g,'')+' 입니다.'); }
 function tvNext(){ const s=T.steps[T.si]; if(T.ci<s.cards.length-1){ T.ci++; } else if(T.si<T.steps.length-1){ T.si++; T.ci=0; } else return; showCard(); }
 function tvPrev(){ if(T.ci>0) T.ci--; else if(T.si>0){ T.si--; T.ci=T.steps[T.si].cards.length-1; } showCard(); }
 /* 밝고 귀여운 여성 목소리: 한국어 여성 음성을 우선 고르고 톤을 살짝 올립니다 */
@@ -539,12 +545,13 @@ function drawCard(){
   const main=document.getElementById('tv-main');
   if(c.ws!=null){
     const i=c.ws, w=C.ws[i];
-    main.innerHTML=`<div class="tv-ws"><div class="mini" id="mini">${sheetHTML(C,i)}</div><div class="zoom"><span class="lab">${c.lab}</span><div class="zbox" id="zbox"></div><p>${w.say}</p>${showA&&c.a?`<div class="big-a" style="font-size:40px;font-weight:900;color:var(--g)">${c.a}</div>`:''}</div></div><div class="cd" id="cd"></div>`;
+    main.innerHTML=`<div class="tv-ws${showA&&c.a?' sa':''}"><div class="mini" id="mini">${sheetHTML(C,i)}</div><div class="zoom"><span class="lab">${c.lab}</span><div class="zbox" id="zbox"></div><p>${w.say}</p>${showA&&c.a?`<div class="big-a" style="font-size:40px;font-weight:900;color:var(--g)">${c.a}</div>`:''}</div></div><div class="cd" id="cd"></div>`;
     fitMini(i);
   } else {
-    if(c.fig){ main.innerHTML=`<div class="tv-card exc"><div class="exfig">${c.fig}</div><div class="ext"><span class="lab">${c.lab}</span><h2>${c.h}</h2><p>${c.p}</p><p class="exhint">👀 그림을 보고 똑같이 따라 해요!</p></div></div><div class="cd" id="cd"></div>`; updCd(); return; }
-    main.innerHTML=`<div class="tv-card"><span class="lab">${c.lab}</span><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.icons?`<div class="icons">${c.icons.map(n=>`<div>${svg(n)}<span>${n}</span></div>`).join('')}</div>`:''}${c.choices?`<div class="ch">${c.choices.map(x=>`<div class="${showA&&x===c.a?'ok':''}">${x}</div>`).join('')}</div>`:''}${showA&&c.a&&!c.choices?`<div class="big-a">${c.a}</div>`:''}${c.music?'<p style="margin-top:30px;font-size:60px">🎵</p>':''}</div><div class="cd" id="cd"></div>`;
+    if(c.fig){ main.innerHTML=`<div class="tv-card exc"><div class="exfig">${c.fig}</div><div class="ext"><span class="lab">${c.lab}</span><h2>${c.h}</h2><p>${c.p}</p><p class="exhint">👀 그림을 보고 똑같이 따라 해요!</p></div></div><div class="cd" id="cd"></div>`; const ab0=document.getElementById('tv-ans'); if(ab0) ab0.disabled=true; updCd(); return; }
+    main.innerHTML=`<div class="tv-card"><span class="lab">${c.lab}</span><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.icons?`<div class="icons">${c.icons.map(n=>`<div>${svg(n)}<span>${n}</span></div>`).join('')}</div>`:''}${c.choices?`<div class="ch">${c.choices.map(x=>`<div class="${showA&&x===c.a?'ok':''}">${x}</div>`).join('')}</div>`:''}${showA&&c.a?`<div class="big-a">✅ 정답: ${c.a}</div>`:''}${c.music?'<p style="margin-top:30px;font-size:60px">🎵</p>':''}</div><div class="cd" id="cd"></div>`;
   }
+  const ab=document.getElementById('tv-ans'); if(ab) ab.disabled=!c.a;
   updCd();
 }
 function fitMini(i){
