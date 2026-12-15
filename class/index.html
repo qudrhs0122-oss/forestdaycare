@@ -124,6 +124,15 @@ body.show-ans .anskey{display:block}
 .plan th{background:var(--iv)}
 .plan .go{display:flex;gap:12px;justify-content:center;margin:22px 0}
 .plan .note{font-size:14px;color:#6B5E52;line-height:1.8;background:#fff;border-radius:14px;padding:16px 20px}
+.tv-card.exc{display:flex;align-items:center;gap:4vw;text-align:left;justify-content:center}
+.exfig{flex:0 0 auto;width:min(42vw,62vh);aspect-ratio:1;background:#fff;border-radius:32px;border:5px solid #E2D9C8;padding:2%}
+.exsvg{width:100%;height:100%}
+.exsvg .f{opacity:0;animation:exf2 2s steps(1,end) infinite}
+.exsvg.n4 .f{animation-name:exf4;animation-duration:2.8s}
+@keyframes exf2{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes exf4{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+.ext{flex:1;min-width:0}.ext h2{margin-bottom:18px}
+.exhint{margin-top:22px!important;color:var(--g)!important;font-weight:900}
 /* 모바일 */
 @media (max-width:760px){
   .bar{padding:10px 12px;gap:8px}
@@ -149,6 +158,7 @@ body.show-ans .anskey{display:block}
   .tv-card .big-a{font-size:34px;margin-top:16px}
   .tv-card .icons{gap:14px;flex-wrap:wrap}.tv-card .icons svg{width:70px;height:70px}.tv-card .icons span{font-size:18px}
   .cd{width:64px;height:64px;font-size:24px;border-width:4px;right:12px;bottom:12px}
+  .tv-card.exc{flex-direction:column;text-align:center;gap:14px}.exfig{width:min(78vw,42vh);border-radius:20px}
   .tv-ws{flex-direction:column;gap:12px;height:auto}
   .tv-ws .mini{height:auto;width:46vw;align-self:center;overflow:hidden}
   .tv-ws .zoom{height:auto;width:100%}
@@ -252,6 +262,43 @@ SHOP.push(['두유',2000],['참기름',8000],['고구마 한 봉지',5500],['떡
 const MIXQ=[['빨강과 노랑을 섞으면?','주황색'],['파랑과 노랑을 섞으면?','초록색'],['빨강과 파랑을 섞으면?','보라색'],['흰색과 빨강을 섞으면?','분홍색'],['무지개는 몇 가지 색일까요?','일곱 가지'],['흰색과 검은색을 섞으면?','회색'],['신호등에서 멈추는 색은?','빨간색'],['신호등에서 건너는 색은?','초록색'],['태극기 바탕은 무슨 색?','흰색'],['소방차는 무슨 색?','빨간색'],['우체통은 무슨 색?','빨간색'],['가을 은행잎은 무슨 색?','노란색'],['밤하늘은 무슨 색?','검은색'],['개나리꽃은 무슨 색?','노란색'],['진달래꽃은 무슨 색?','분홍색'],['구급차는 무슨 색?','흰색']];
 const LIFEQ=[['일주일은 며칠?','7일'],['1년은 몇 달?','12달'],['하루는 몇 시간?','24시간'],['1시간은 몇 분?','60분'],['천 원짜리 열 장은?','만 원'],['손가락은 모두 몇 개?','10개'],['1년은 며칠?','365일'],['한 달은 대략 며칠?','30일'],['오백 원 동전 두 개는?','천 원'],['계란 한 판은 몇 개?','30개'],['열두 달 중 가장 짧은 달은?','2월'],['한 시간 반은 몇 분?','90분'],['양말 한 켤레는 몇 짝?','2짝'],['만 원짜리 다섯 장은?','오만 원'],['사계절은 모두 몇 개?','4개'],['반나절은 몇 시간?','12시간'],['연필 한 다스는 몇 자루?','12자루'],['백 원 동전 열 개는?','천 원']];
 const TALK=['오늘 아침에는 무엇을 드셨나요?','요즘 가장 생각나는 사람은 누구인가요?','이번 주에 가장 즐거웠던 일은?','좋아하는 반찬 한 가지를 말해 볼까요?','젊을 때 하던 일은 무엇이었나요?','가 보고 싶은 곳이 있으신가요?','손주에게 해 주고 싶은 말이 있나요?','어릴 적 별명은 무엇이었나요?','가장 좋아하는 계절 음식은?','건강을 위해 하는 일이 있나요?','고향의 자랑거리는 무엇인가요?','오늘 기분을 한 단어로 말해 볼까요?','즐겨 보는 텔레비전 프로그램은?','명절에 꼭 먹던 음식은?','처음 서울에 왔을 때 기억나나요?','좋아하는 노래 한 소절을 불러 볼까요?'];
+/* ===== 두뇌 체조 따라 하기 그림 (2~4장면이 번갈아 움직임) ===== */
+const SK='#F3D9B1', LN='#42352B', SH='#A9C08A', AR='#B99061', RD='#D93A2B';
+function hnd(x,y,t,s){ s=s||1; const r=8*s; let a=[], L=10*s, w=4;
+  if(t==='o'||t==='5') a=[-160,-125,-95,-65,-35]; else if(t==='1'||t==='i') a=[-90]; else if(t==='2') a=[-102,-78]; else if(t==='3') a=[-112,-90,-68]; else if(t==='t'){ a=[-90]; L=8*s; w=6; }
+  if(t==='i') L=13*s;
+  const f=a.map(g=>{ const q=g*Math.PI/180; return `<line x1="${x+Math.cos(q)*r*.6}" y1="${y+Math.sin(q)*r*.6}" x2="${x+Math.cos(q)*(r+L)}" y2="${y+Math.sin(q)*(r+L)}" stroke="${LN}" stroke-width="${w+3}" stroke-linecap="round"/><line x1="${x+Math.cos(q)*r*.6}" y1="${y+Math.sin(q)*r*.6}" x2="${x+Math.cos(q)*(r+L)}" y2="${y+Math.sin(q)*(r+L)}" stroke="${SK}" stroke-width="${w}" stroke-linecap="round"/>`; }).join('');
+  return f+`<circle cx="${x}" cy="${y}" r="${r}" fill="${SK}" stroke="${LN}" stroke-width="3"/>`; }
+function arm(sx,sy,e,h){ return `<polyline points="${sx},${sy} ${e[0]},${e[1]} ${h[0]},${h[1]}" fill="none" stroke="${LN}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${sx},${sy} ${e[0]},${e[1]} ${h[0]},${h[1]}" fill="none" stroke="${SH}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`; }
+function body(o){ o=o||{}; const sh=o.sh||0, dx=o.dx||0, rt=o.rt||0, sc=o.sc||1;
+  const L=o.l||[[64,130],[66,165],'n'], R=o.r||[[136,130],[134,165],'n'];
+  const tor=`<g transform="translate(100 130) scale(${sc} 1) translate(-100 -130)"><path d="M70 ${92+sh}Q100 ${84+sh} 130 ${92+sh}L126 186H74Z" fill="${SH}" stroke="${LN}" stroke-width="3" stroke-linejoin="round"/></g>`;
+  const head=`<rect x="92" y="62" width="16" height="${26+sh}" fill="${SK}" stroke="${LN}" stroke-width="3"/><g transform="rotate(${rt} 100 70) translate(${dx} 0)"><circle cx="100" cy="48" r="24" fill="${SK}" stroke="${LN}" stroke-width="3"/><path d="M78 40q4-20 22-20t22 20q-6-9-22-9t-22 9z" fill="#BDB3A6" stroke="${LN}" stroke-width="2"/>${o.face||'<circle cx="91" cy="50" r="2.6" fill="'+LN+'"/><circle cx="109" cy="50" r="2.6" fill="'+LN+'"/><path d="M92 60q8 6 16 0" fill="none" stroke="'+LN+'" stroke-width="2.5" stroke-linecap="round"/>'}</g>`;
+  const back=o.back||'', front=o.front||'';
+  return back+tor+head+(o.armsBehindHead?'':'')+arm(74,96+sh,L[0],L[1])+arm(126,96+sh,R[0],R[1])+hnd(L[1][0],L[1][1],L[2],L[3])+hnd(R[1][0],R[1][1],R[2],R[3])+front; }
+const arw=(d,c)=>`<path d="${d}" fill="none" stroke="${c||AR}" stroke-width="5" stroke-linecap="round" marker-end="url(#exa)"/>`;
+const txt=(x,y,s,c,fs)=>`<text x="${x}" y="${y}" font-size="${fs||20}" font-weight="900" fill="${c||RD}" text-anchor="middle" font-family="Noto Sans KR,sans-serif">${s}</text>`;
+const KNEES=`<ellipse cx="70" cy="190" rx="26" ry="12" fill="#C8B49A" stroke="${LN}" stroke-width="3"/><ellipse cx="130" cy="190" rx="26" ry="12" fill="#C8B49A" stroke="${LN}" stroke-width="3"/>`;
+const EXFIG={
+ '손뼉 치기':[body({l:[[50,140],[72,112],'o'],r:[[150,140],[128,112],'o']}),body({l:[[58,140],[95,110],'o'],r:[[142,140],[105,110],'o'],front:txt(160,80,'짝!')})],
+ '박수 리듬':[body({l:[[50,140],[72,112],'o'],r:[[150,140],[128,112],'o'],front:txt(40,70,'짝','#B99061')}),body({l:[[58,140],[95,110],'o'],r:[[142,140],[105,110],'o'],front:txt(160,70,'짝!')}),body({l:[[50,140],[72,112],'o'],r:[[150,140],[128,112],'o'],front:txt(40,70,'짝','#B99061')}),body({l:[[58,140],[95,110],'o'],r:[[142,140],[105,110],'o'],front:txt(160,70,'짝짝짝!')})],
+ '주먹 쥐었다 펴기':[body({l:[[46,120],[50,84],'f',1.3],r:[[154,120],[150,84],'f',1.3],front:txt(100,16,'꽉!','#B99061',18)}),body({l:[[46,120],[50,84],'o',1.3],r:[[154,120],[150,84],'o',1.3],front:txt(100,16,'활짝!',RD,18)})],
+ '어깨 으쓱':[body({}),body({sh:-14,l:[[64,116],[66,151],'n'],r:[[136,116],[134,151],'n'],front:arw('M52 100V70')+arw('M148 100V70')})],
+ '목 돌리기':[body({rt:-18,front:arw('M140 14q-40-22-80 0',AR)}),body({}),body({rt:18,front:arw('M60 14q40-22 80 0',AR)}),body({})],
+ '손가락 세기':['1','2','3','5'].map((n,i)=>body({r:[[156,124],[150,80],n,1.5],front:txt(40,60,['하나','둘','셋','다섯'][i],RD,22)})),
+ '손목 돌리기':[body({l:[[56,140],[70,108],'f',1.2],r:[[144,140],[130,108],'f',1.2],back:`<circle cx="70" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/><circle cx="130" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/>`}),body({l:[[56,140],[64,100],'f',1.2],r:[[144,140],[136,116],'f',1.2],back:`<circle cx="70" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/><circle cx="130" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/>`}),body({l:[[56,140],[70,116],'f',1.2],r:[[144,140],[130,100],'f',1.2],back:`<circle cx="70" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/><circle cx="130" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/>`}),body({l:[[56,140],[76,104],'f',1.2],r:[[144,140],[124,112],'f',1.2],back:`<circle cx="70" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/><circle cx="130" cy="108" r="20" fill="none" stroke="${AR}" stroke-width="4" stroke-dasharray="8 6"/>`})],
+ '발목 펴기':[0,1].map(k=>`<rect x="20" y="86" width="100" height="12" rx="4" fill="#C8B49A" stroke="${LN}" stroke-width="3"/><path d="M28 98v90M112 98v90" stroke="${LN}" stroke-width="5"/><path d="M30 74H120V150" fill="none" stroke="${LN}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 74H120V150" fill="none" stroke="#8C9BB0" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>${k?`<path d="M120 152L168 128" stroke="${LN}" stroke-width="20" stroke-linecap="round"/><path d="M120 152L168 128" stroke="${SK}" stroke-width="14" stroke-linecap="round"/>`+arw('M184 166q8-26-6-44')+txt(100,30,'몸 쪽으로 당겨요',RD,17):`<path d="M120 152L160 186" stroke="${LN}" stroke-width="20" stroke-linecap="round"/><path d="M120 152L160 186" stroke="${SK}" stroke-width="14" stroke-linecap="round"/>`+arw('M176 128q16 22 4 48')+txt(100,30,'발끝을 쭉!',RD,17)}`),
+ '깊은 숨쉬기':[body({sc:1.1,front:arw('M160 30L124 46')+txt(165,22,'들이쉬고',RD,15),face:'<path d="M87 50h8M105 50h8" stroke="'+LN+'" stroke-width="2.6" stroke-linecap="round"/><path d="M95 61h10" stroke="'+LN+'" stroke-width="2.5" stroke-linecap="round"/>'}),body({front:arw('M114 62L158 74')+txt(170,96,'후~',RD,18),face:'<circle cx="91" cy="50" r="2.6" fill="'+LN+'"/><circle cx="109" cy="50" r="2.6" fill="'+LN+'"/><circle cx="104" cy="61" r="4" fill="none" stroke="'+LN+'" stroke-width="2.5"/>'})],
+ '엄지 검지 바꾸기':[body({l:[[48,128],[62,96],'t',1.3],r:[[152,128],[138,96],'i',1.3],front:txt(48,62,'엄지',RD,15)+txt(152,58,'검지',RD,15)}),body({l:[[48,128],[62,96],'i',1.3],r:[[152,128],[138,96],'t',1.3],front:txt(48,58,'검지',RD,15)+txt(152,62,'엄지',RD,15)})],
+ '어깨 두드리기':[body({r:[[120,140],[82,98],'f'],front:txt(40,80,'톡톡',RD,18)}),body({l:[[80,140],[118,98],'f'],front:txt(160,80,'톡톡',RD,18)})],
+ '손 비비기':[body({l:[[56,140],[94,104],'o'],r:[[144,140],[106,120],'o'],front:arw('M150 120v-24')}),body({l:[[56,140],[94,120],'o'],r:[[144,140],[106,104],'o'],front:arw('M150 98v24')})],
+ '팔 앞으로 뻗기':[body({l:[[76,100],[80,98],'o',1.6],r:[[124,100],[120,98],'o',1.6],front:txt(100,16,'앞으로 쭉!',RD,18)}),body({l:[[50,138],[90,124],'f'],r:[[150,138],[110,124],'f'],front:txt(100,16,'가슴으로',AR,18)})],
+ '귀 잡아당기기':[body({l:[[46,100],[75,52],'f',.9],r:[[154,100],[125,52],'f',.9]}),body({l:[[46,108],[75,62],'f',.9],r:[[154,108],[125,62],'f',.9],front:arw('M40 44v26')+arw('M160 44v26')})],
+ '눈 굴리기':[[0,-9],[9,0],[0,9],[-9,0]].map(([x,y],i)=>`<circle cx="100" cy="88" r="72" fill="${SK}" stroke="${LN}" stroke-width="4"/><path d="M44 50q10-36 56-36t56 36q-20-18-56-18t-56 18z" fill="#BDB3A6" stroke="${LN}" stroke-width="3"/>${[70,130].map(cx=>`<ellipse cx="${cx}" cy="90" rx="22" ry="17" fill="#fff" stroke="${LN}" stroke-width="3"/><circle cx="${cx+x}" cy="${90+y}" r="9" fill="${LN}"/>`).join('')}<path d="M82 128q18 12 36 0" fill="none" stroke="${LN}" stroke-width="4" stroke-linecap="round"/>${txt(100,194,['위','오른쪽','아래','왼쪽'][i],RD,18)}`),
+ '무릎 두드리기':[body({l:[[58,140],[70,150],'f'],r:[[142,140],[130,150],'f'],back:KNEES}),body({l:[[62,150],[70,176],'f'],r:[[138,150],[130,176],'f'],back:KNEES,front:txt(100,16,'톡톡!',RD,18)})]
+};
+function exFig(name){ const fr=EXFIG[name]; if(!fr) return ''; const n=fr.length;
+  return `<svg class="exsvg n${n}" viewBox="0 0 200 200"><defs><marker id="exa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${AR}"/></marker></defs>${fr.map((g,i)=>`<g class="f" style="animation-delay:${(i*(n===2?1:.7))}s">${g}</g>`).join('')}</svg>`; }
 /* ===================== 날짜·씨앗 ===================== */
 const DAYS=[['월','인지·기억력'],['화','언어·한글'],['수','미술·창의력'],['목','수리·생활계산'],['금','음악·회상']];
 let DAY=0, MIN=90;
@@ -423,7 +470,7 @@ function cardsFor(k,mins){
     if(MIN>60) out.push({lab:'오늘의 날씨',h:'창밖을 볼까요?<br>오늘 날씨는 어떤가요?',p:'맑음 · 흐림 · 비 · 눈 — 손을 들고 말씀해 주세요.',say:'창밖을 한번 볼까요? 오늘 날씨는 맑은가요, 흐린가요? 손을 들고 말씀해 주세요.'});
     out.push({lab:'오늘의 수업',h:`${DAYS[DAY][0]}요일은 <span style="color:var(--g)">${DAYS[DAY][1]}</span> 시간`,p:'앞에 있는 학습지와 연필을 준비해 주세요.',say:`${DAYS[DAY][0]}요일은 ${DAYS[DAY][1]} 시간입니다. 앞에 있는 종이와 연필을 준비해 주세요.`});
   }
-  if(k==='warm'){ rot(EXER,({60:4,90:6,120:8})[MIN],60+DAY).forEach((e,i)=>out.push({lab:`두뇌 체조 ${i+1}`,h:e[0],p:e[1],say:e[0]+'. '+e[1]})); }
+  if(k==='warm'){ rot(EXER,({60:4,90:6,120:8})[MIN],60+DAY).forEach((e,i)=>out.push({lab:`두뇌 체조 ${i+1}`,h:e[0],p:e[1],fig:exFig(e[0]),say:e[0]+'. '+e[1]+' 화면 속 그림을 보고 똑같이 따라 해 보세요.'})); }
   if(k==='tvq'||k==='tvq2'){
     const qs=k==='tvq'?C.tvq:C.tvq2;
     qs.forEach((q,i)=>{
@@ -495,6 +542,7 @@ function drawCard(){
     main.innerHTML=`<div class="tv-ws"><div class="mini" id="mini">${sheetHTML(C,i)}</div><div class="zoom"><span class="lab">${c.lab}</span><div class="zbox" id="zbox"></div><p>${w.say}</p>${showA&&c.a?`<div class="big-a" style="font-size:40px;font-weight:900;color:var(--g)">${c.a}</div>`:''}</div></div><div class="cd" id="cd"></div>`;
     fitMini(i);
   } else {
+    if(c.fig){ main.innerHTML=`<div class="tv-card exc"><div class="exfig">${c.fig}</div><div class="ext"><span class="lab">${c.lab}</span><h2>${c.h}</h2><p>${c.p}</p><p class="exhint">👀 그림을 보고 똑같이 따라 해요!</p></div></div><div class="cd" id="cd"></div>`; updCd(); return; }
     main.innerHTML=`<div class="tv-card"><span class="lab">${c.lab}</span><h2>${c.h}</h2>${c.p?`<p>${c.p}</p>`:''}${c.icons?`<div class="icons">${c.icons.map(n=>`<div>${svg(n)}<span>${n}</span></div>`).join('')}</div>`:''}${c.choices?`<div class="ch">${c.choices.map(x=>`<div class="${showA&&x===c.a?'ok':''}">${x}</div>`).join('')}</div>`:''}${showA&&c.a&&!c.choices?`<div class="big-a">${c.a}</div>`:''}${c.music?'<p style="margin-top:30px;font-size:60px">🎵</p>':''}</div><div class="cd" id="cd"></div>`;
   }
   updCd();
