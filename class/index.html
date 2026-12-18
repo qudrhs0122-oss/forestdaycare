@@ -567,10 +567,12 @@ function tvAns(){ const c=T.steps[T.si].cards[T.ci]; if(!c.a){ const m=document.
 function tvNext(){ const s=T.steps[T.si]; if(T.ci<s.cards.length-1){ T.ci++; } else if(T.si<T.steps.length-1){ T.si++; T.ci=0; } else return; showCard(); }
 function tvPrev(){ if(T.ci>0) T.ci--; else if(T.si>0){ T.si--; T.ci=T.steps[T.si].cards.length-1; } showCard(); }
 /* 밝고 귀여운 여성 목소리: 한국어 여성 음성을 우선 고르고 톤을 살짝 올립니다 */
-const FEMALE=/SunHi|Sun-Hi|Heami|Yuna|Seoyeon|Jimin|JiMin|Yujin|Seohyun|SoonBok|Google 한국|female|여성|여자/i, MALE=/InJoon|Hyunsu|BongJin|GookMin|Minsu|male|남성|남자/i;
+const FEMALE=/선히|SunHi|Sun-Hi|Heami|Yuna|Seoyeon|Jimin|JiMin|Yujin|Seohyun|SoonBok|Google 한국|female|여성|여자/i, MALE=/인준|현수|InJoon|Hyunsu|BongJin|GookMin|Minsu|male|남성|남자/i;
+const NATURAL=/Natural|Neural|Online|network|Premium|Enhanced/i;
+function natVoice(){ const vs=koVoices().filter(v=>NATURAL.test(v.name)); return vs.find(v=>/선히|SunHi|Sun-Hi/i.test(v.name))||vs.find(v=>FEMALE.test(v.name)&&!MALE.test(v.name))||vs.find(v=>!MALE.test(v.name))||vs[0]||null; }
 function koVoices(){ return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^ko/i.test(v.lang)); }
 function pickVoice(){ const vs=koVoices(); let sel=voiceMode();
-  return vs.find(v=>v.name===sel) || vs.find(v=>/SunHi/i.test(v.name)&&/Online|Natural/i.test(v.name)) || vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))) || vs.find(v=>!MALE.test(v.name)) || vs[0]; }
+  return vs.find(v=>v.name===sel) || natVoice() || vs.find(v=>/SunHi/i.test(v.name)&&/Online|Natural/i.test(v.name)) || vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))) || vs.find(v=>!MALE.test(v.name)) || vs[0]; }
 let AU=null, AUQ=[], AUID=0, TTSA=null, SOUND_OK=false, LASTSAY='';
 const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 function unlockSound(){ try{ if(!TTSA){ TTSA=new Audio(); TTSA.setAttribute('playsinline',''); }
@@ -579,19 +581,20 @@ function unlockSound(){ try{ if(!TTSA){ TTSA=new Audio(); TTSA.setAttribute('pla
   if(window.speechSynthesis){ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); } }catch(e){} hideSoundTip(); }
 function showSoundTip(){ if(document.getElementById('snd-tip')) return; const d=document.createElement('div'); d.id='snd-tip'; d.className='snd-tip'; d.innerHTML='🔇 소리가 꺼져 있어요<br><b>리모컨 가운데(확인) 버튼</b>을 누르면 소리가 켜져요'; d.onclick=()=>{ unlockSound(); speak(LASTSAY); }; document.getElementById('tv').appendChild(d); }
 function hideSoundTip(){ const d=document.getElementById('snd-tip'); if(d) d.remove(); }
-function voiceMode(){ try{ return localStorage.getItem('sup-class-voice')||'__cute'; }catch(e){ return '__cute'; } }
+function voiceMode(){ try{ const v=localStorage.getItem('sup-class-voice'); return (!v||v==='__cute')?'__auto':v; }catch(e){ return '__auto'; } }
 function stopVoice(){ AUID++; AUQ=[]; if(AU){ try{AU.pause();}catch(e){} } if(window.speechSynthesis) speechSynthesis.cancel(); }
 function chunks(s){ const out=[]; s.split(/(?<=[.!?。])\s+/).forEach(x=>{ while(x.length>150){ const k=x.lastIndexOf(' ',150)>40?x.lastIndexOf(' ',150):150; out.push(x.slice(0,k)); x=x.slice(k).trim(); } if(x.trim()) out.push(x.trim()); }); return out; }
 function cuteSpeak(s){ const id=++AUID; AUQ=chunks(s); const next=()=>{ if(id!==AUID||!AUQ.length) return; const q=AUQ.shift();
   if(!TTSA){ TTSA=new Audio(); TTSA.setAttribute('playsinline',''); } const a=TTSA; a.onended=null; a.onerror=null; a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&ttsspeed=1&q='+encodeURIComponent(q);
-  a.preservesPitch=false; a.mozPreservesPitch=false; a.webkitPreservesPitch=false; a.playbackRate=1.13; a.volume=1; AU=a;
+  a.preservesPitch=true; a.playbackRate=1; a.volume=1; AU=a;
   a.onended=next; a.onerror=()=>{ if(id!==AUID) return; AUQ=[]; deviceSpeak(s); };
   a.play().then(()=>{SOUND_OK=true;hideSoundTip();}).catch(err=>{ if(id!==AUID) return; AUQ=[]; if(err&&err.name==='NotAllowedError') showSoundTip(); else deviceSpeak(s); }); }; next(); }
-function speak(t){ LASTSAY=t||''; if(!T.voice) return; stopVoice(); const s=t.replace(/<[^>]+>/g,''); if(!s.trim()) return; if(voiceMode()==='__cute') cuteSpeak(s); else deviceSpeak(s); }
+function speak(t){ LASTSAY=t||''; if(!T.voice) return; stopVoice(); const s=t.replace(/<[^>]+>/g,''); if(!s.trim()) return; const md=voiceMode(); if(md==='__google') cuteSpeak(s); else if(md==='__auto'){ if(natVoice()) deviceSpeak(s); else cuteSpeak(s); } else deviceSpeak(s); }
 function deviceSpeak(t){ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,'')); u.lang='ko-KR'; const v=pickVoice(); if(v) u.voice=v;
-  u.pitch=1.5; u.rate=1; u.volume=1; speechSynthesis.speak(u); }
+  u.pitch=1; u.rate=NATURAL.test((v&&v.name)||'')?1:.95; u.volume=1; speechSynthesis.speak(u); }
 function fillVoices(){ const s=document.getElementById('vsel'); if(!s) return; const vs=koVoices(), cur=pickVoice(), md=voiceMode();
-  s.innerHTML=`<option value="__cute" ${md==='__cute'?'selected':''}>밝고 귀여운 여자 목소리 (추천)</option>`+vs.map(v=>`<option ${md!=='__cute'&&cur&&v.name===cur.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''} · 기기 음성</option>`).join(''); }
+  const nv=natVoice();
+  s.innerHTML=`<option value="__auto" ${md==='__auto'?'selected':''}>가장 자연스러운 목소리 (자동) — ${nv?nv.name.replace(/Microsoft |Google |\(.*?\)| - Korean/g,'').trim():'인터넷 음성'}</option><option value="__google" ${md==='__google'?'selected':''}>인터넷 여자 목소리 (구글)</option>`+vs.map(v=>`<option ${md===v.name?'selected':''} value="${v.name}">${v.name.replace(/Microsoft |Google |\(.*?\)| - Korean| Online| Natural/g,'').trim()||v.name}${FEMALE.test(v.name)?' (여성)':MALE.test(v.name)?' (남성)':''} · 기기 음성${NATURAL.test(v.name)?' ★자연스러움':''}</option>`).join(''); }
 if(window.speechSynthesis) speechSynthesis.onvoiceschanged=fillVoices;
 function showCard(){ const c=T.steps[T.si].cards[T.ci]; T.cardLeft=c.sec; T.showA=false; drawCard(); if(c.party){ setTimeout(()=>{ fanfare(); confetti(50); },400); } speak(c.say||''); const a=document.getElementById('bgm'); if(c.music){ a.volume=.5; a.currentTime=0; a.play().catch(err=>{ if(err&&err.name==='NotAllowedError') showSoundTip(); }); } else a.pause(); }
 function drawCard(){
