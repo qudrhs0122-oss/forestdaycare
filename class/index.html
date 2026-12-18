@@ -175,6 +175,23 @@ body.show-ans .anskey{display:block}
 @keyframes prz{0%{opacity:0;transform:translate(-50%,30px) scale(.5)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
 .conf{position:absolute;top:-30px;z-index:19;font-size:34px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.art{display:flex;justify-content:center;align-items:center;gap:3vw;margin:0 0 2.2vh;line-height:1}
+.art>span{font-size:clamp(70px,11vh,150px);display:inline-block;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
+.tv-card.has-art h2{margin-bottom:16px}
+.cal{width:clamp(150px,17vh,230px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.14);border:3px solid #E2D9C8;animation:bob 3s ease-in-out infinite}
+.cal-t{background:#D93A2B;color:#fff;font-size:clamp(18px,2.4vh,30px);font-weight:900;padding:8px 0}
+.cal-d{font-size:clamp(64px,9vh,120px);font-weight:900;color:#3E2E22;line-height:1.1}
+.cal-w{font-size:clamp(20px,2.8vh,34px);font-weight:900;color:#4E7A26;padding-bottom:8px}
+.art.wx{gap:2vw}.art.wx div{background:#fff;border:4px solid #E2D9C8;border-radius:24px;padding:16px 26px 12px;animation:bob 2.6s ease-in-out infinite}
+.art.wx span{font-size:clamp(56px,8vh,110px);display:block}.art.wx b{display:block;font-size:clamp(22px,3vh,38px);margin-top:6px;color:#3E2E22}
+.art.mix i{display:inline-block;width:clamp(70px,10vh,130px);height:clamp(70px,10vh,130px);border-radius:50%;border:4px solid #E2D9C8;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.art.mix i{flex:0 0 auto}.art.mix i.q{width:clamp(70px,10vh,130px);background:conic-gradient(#E53935,#FDD835,#43A047,#1E88E5,#8E24AA,#E53935);display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:clamp(40px,6vh,70px);font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.art.mix b{font-size:clamp(50px,7vh,90px);color:#6B4A2E}
+.art.brk{position:relative}.art.brk .steam{position:absolute;left:calc(50% - 4vw);top:-10px;width:40px;height:40px;border-radius:50%;background:rgba(160,160,160,.35);filter:blur(6px);animation:steam 2.5s ease-in infinite}
+@keyframes steam{from{transform:translateY(20px);opacity:.8}to{transform:translateY(-60px) scale(1.8);opacity:0}}
+.art.clp span{font-size:clamp(90px,14vh,180px);animation:clap .7s ease-in-out infinite}@keyframes clap{50%{transform:scale(1.25) rotate(-8deg)}}
+.big-a .sw{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-left:.3em;vertical-align:-.1em;border:4px solid #E2D9C8}
 /* 모바일 */
 @media (max-width:760px){
   .bar{padding:10px 12px;gap:8px}
@@ -206,6 +223,7 @@ body.show-ans .anskey{display:block}
   .tv-ws .zoom{height:auto;width:100%}
   .tv-ws .zoom .lab{font-size:16px;padding:5px 14px}.tv-ws .zoom .zbox{border-width:5px;border-radius:16px}.tv-ws .zoom p{font-size:18px}
   .tv-card .lab::before,.tv-card .lab::after{display:none}.tv-card .lab{margin:0 0 14px}.tv-leaf{font-size:15px;padding:4px 10px;margin-right:8px}.tv-top .tt svg{width:28px;height:28px}.cd::before{display:none}.cd::after{inset:7px}.tv-main.ppl{background-size:auto 0,auto 0,100% auto}
+  .art>span{font-size:54px}.art{gap:12px;margin-bottom:10px}.art.wx div{padding:8px 10px}.art.wx span{font-size:40px}.art.wx b{font-size:16px}
   .tv-ctl{flex-wrap:wrap;gap:6px;padding:8px}.tv-ctl button{padding:10px 12px;font-size:15px;flex:1 1 auto}.tv-ctl .stp{width:100%;text-align:center;font-size:14px;margin:0;order:-1}
 }
 @media print{
@@ -305,6 +323,40 @@ SHOP.push(['두유',2000],['참기름',8000],['고구마 한 봉지',5500],['떡
 const MIXQ=[['빨강과 노랑을 섞으면?','주황색'],['파랑과 노랑을 섞으면?','초록색'],['빨강과 파랑을 섞으면?','보라색'],['흰색과 빨강을 섞으면?','분홍색'],['무지개는 몇 가지 색일까요?','일곱 가지'],['흰색과 검은색을 섞으면?','회색'],['신호등에서 멈추는 색은?','빨간색'],['신호등에서 건너는 색은?','초록색'],['태극기 바탕은 무슨 색?','흰색'],['소방차는 무슨 색?','빨간색'],['우체통은 무슨 색?','빨간색'],['가을 은행잎은 무슨 색?','노란색'],['밤하늘은 무슨 색?','검은색'],['개나리꽃은 무슨 색?','노란색'],['진달래꽃은 무슨 색?','분홍색'],['구급차는 무슨 색?','흰색']];
 const LIFEQ=[['일주일은 며칠?','7일'],['1년은 몇 달?','12달'],['하루는 몇 시간?','24시간'],['1시간은 몇 분?','60분'],['천 원짜리 열 장은?','만 원'],['손가락은 모두 몇 개?','10개'],['1년은 며칠?','365일'],['한 달은 대략 며칠?','30일'],['오백 원 동전 두 개는?','천 원'],['계란 한 판은 몇 개?','30개'],['열두 달 중 가장 짧은 달은?','2월'],['한 시간 반은 몇 분?','90분'],['양말 한 켤레는 몇 짝?','2짝'],['만 원짜리 다섯 장은?','오만 원'],['사계절은 모두 몇 개?','4개'],['반나절은 몇 시간?','12시간'],['연필 한 다스는 몇 자루?','12자루'],['백 원 동전 열 개는?','천 원']];
 const TALK=['오늘 아침에는 무엇을 드셨나요?','요즘 가장 생각나는 사람은 누구인가요?','이번 주에 가장 즐거웠던 일은?','좋아하는 반찬 한 가지를 말해 볼까요?','젊을 때 하던 일은 무엇이었나요?','가 보고 싶은 곳이 있으신가요?','손주에게 해 주고 싶은 말이 있나요?','어릴 적 별명은 무엇이었나요?','가장 좋아하는 계절 음식은?','건강을 위해 하는 일이 있나요?','고향의 자랑거리는 무엇인가요?','오늘 기분을 한 단어로 말해 볼까요?','즐겨 보는 텔레비전 프로그램은?','명절에 꼭 먹던 음식은?','처음 서울에 왔을 때 기억나나요?','좋아하는 노래 한 소절을 불러 볼까요?'];
+/* ===== 화면 그림(컬러 이모지) — 글만 있는 화면을 풍성하게 ===== */
+const EMO=[['계란','🥚'],['사과','🍎'],['수박','🍉'],['포도','🍇'],['바나나','🍌'],['딸기','🍓'],['감자','🥔'],['고구마','🍠'],['오이','🥒'],['배추','🥬'],['호박','🎃'],['고추','🌶️'],['당근','🥕'],['가지','🍆'],['토마토','🍅'],['레몬','🍋'],['귤','🍊'],['밤','🌰'],['양파','🧅'],['대파','🧅'],['콩나물','🌱'],['두부','🧈'],['두유','🥛'],['우유','🥛'],['요구르트','🥛'],['라면','🍜'],['냉면','🍜'],['국수','🍜'],['김치','🥬'],['불고기','🥩'],['떡국','🍲'],['비빔밥','🍚'],['밥','🍚'],['국','🍲'],['떡','🍡'],['식빵','🍞'],['고등어','🐟'],['물고기','🐟'],['미역','🌿'],['김','🍙'],['참기름','🫙'],['커피','☕'],['주전자','🫖'],['컵','🥤'],['잔','☕'],
+['버스','🚌'],['기차','🚂'],['자전거','🚲'],['비행기','✈️'],['자동차','🚗'],['배','⛵'],['나비','🦋'],['잠자리','🪰'],['고양이','🐱'],['강아지','🐶'],['호랑이','🐯'],['토끼','🐰'],['원숭이','🐵'],['고래','🐋'],['새우','🦐'],['소','🐄'],['쥐','🐭'],['새','🐦'],['개구리','🐸'],['올챙이','🐸'],['까마귀','🐦‍⬛'],['병아리','🐤'],['제비','🐦'],
+['장미','🌹'],['국화','🌼'],['무궁화','🌺'],['진달래','🌸'],['개나리','🌼'],['꽃','🌸'],['나무','🌳'],['단풍','🍁'],['은행잎','🍂'],['벼','🌾'],['콩','🫘'],['팥','🫘'],['풀','🌿'],['봄버들','🌿'],
+['라디오','📻'],['텔레비전','📺'],['전화','☎️'],['냉장고','🧊'],['우산','☂️'],['안경','👓'],['시계','⏰'],['열쇠','🔑'],['자물쇠','🔒'],['연필','✏️'],['지우개','🧽'],['가위','✂️'],['종이','📄'],['편지','✉️'],['우표','📮'],['책','📖'],['모자','👒'],['장갑','🧤'],['신발','👟'],['양말','🧦'],['바늘','🪡'],['실','🧵'],['칫솔','🪥'],['치약','🪥'],['비누','🧼'],['수건','🧺'],['망치','🔨'],['못','📌'],['빗자루','🧹'],['베개','🛏️'],['이불','🛏️'],['냄비','🍲'],['도마','🔪'],['칼','🔪'],['도장','🔖'],['재봉틀','🧵'],['연탄','⚫'],['호롱불','🪔'],['등잔','🪔'],['가마솥','🍚'],['아궁이','🔥'],['굴뚝','🏭'],['연기','💨'],['도시락','🍱'],['곰방대','🚬'],['맷돌','⚙️'],['빨래','🧺'],['물지게','🪣'],['펌프','🚰'],['우물','🪣'],
+['해','☀️'],['달','🌙'],['별','⭐'],['하늘','🌤️'],['구름','☁️'],['바다','🌊'],['비','🌧️'],['눈','❄️'],['산','⛰️'],['금강산','🏔️'],['태산','⛰️'],['돌다리','🪨'],['섬','🏝️'],['고향','🏡'],['집','🏠'],['과수원','🍎'],['학교','🏫'],['울릉도','🏝️'],['제주','🍊'],['부산','🌊'],['서울','🏙️'],['강남','🏙️'],['은하수','🌌'],['탑','🗼'],['수레','🛒'],
+['봄','🌸'],['여름','🌻'],['가을','🍁'],['겨울','⛄'],['아리랑','🎶'],['노래','🎵'],['엄마','👩'],['오빠','👦'],['손주','👶'],['결혼','💒'],['월급','💰'],['돈','💵'],['원','💵'],['명절','🏮'],['화로','🔥'],['부채','🪭'],['반찬','🍱'],['프로그램','📺'],['사람','👵'],['생일','🎂'],['선생님','👩‍🏫'],['친구','🤝'],['말','💬'],['돈','💰'],['걸음','👣'],['손가락','🖐️'],['손','✋'],['머리','🙂'],['하트','❤️'],['종','🔔'],['기분','😊'],['건강','💪'],['텔레비','📺'],['일주일','📅'],['1년','📅'],['달력','📅'],['시간','🕐'],['분','⏱️'],['신호등','🚦'],['소방차','🚒'],['구급차','🚑'],['우체통','📮'],['태극기','🇰🇷'],['무지개','🌈'],['빨강','🔴'],['파랑','🔵'],['노랑','🟡'],['흰색','⚪']];
+const HG=/[가-힣]/, JOSA='은는이가을를도의에와과로랑만께요';
+function kwAt(s,k){ let i=s.indexOf(k); while(i>=0){ const pv=s[i-1]||' ', nx=s[i+k.length]||' ';
+    const okL=k.length>=3||!HG.test(pv), okR=k.length>=3||!HG.test(nx)||JOSA.includes(nx);
+    if(okL&&okR&&!(k==='가지'&&/(한|두|세|몇|여러) $/.test(s.slice(0,i)))) return i; i=s.indexOf(k,i+1); } return -1; }
+function emosOf(txt,n){ const s=String(txt||'').replace(/<[^>]+>/g,''); const hit=[]; const used=new Set();
+  EMO.map(([k,e])=>[k,e,kwAt(s,k)]).filter(x=>x[2]>=0).sort((a,b)=>a[2]-b[2]).forEach(([k,e])=>{ if(!used.has(e)&&hit.length<(n||3)){ used.add(e); hit.push(e); } }); return hit; }
+const DAYEMO=[['🧠','💡','🧩'],['📖','✏️','🔤'],['🎨','🖍️','🌈'],['🧮','💰','🛒'],['🎵','📻','🎶']];
+const COLHEX={빨간색:'#E53935',노란색:'#FDD835',초록색:'#43A047',파란색:'#1E88E5',주황색:'#FB8C00',보라색:'#8E24AA',분홍색:'#F06292',흰색:'#FFFFFF',검은색:'#212121',갈색:'#795548',하늘색:'#81D4FA',회색:'#9E9E9E'};
+const bub=(arr,cls)=>`<div class="art ${cls||''}">${arr.map((e,i)=>`<span style="animation-delay:${i*.25}s">${e}</span>`).join('')}</div>`;
+function artFor(k,c,d,season){
+  const lab=c.lab||'';
+  if(lab==='오늘은 며칠일까요?') return `<div class="art"><div class="cal"><div class="cal-t">${d.getFullYear()}년 ${d.getMonth()+1}월</div><div class="cal-d">${d.getDate()}</div><div class="cal-w">${'일월화수목금토'[d.getDay()]}요일</div></div></div>`;
+  if(lab.startsWith('지금은 어떤')) return bub({봄:['🌸','🌷','🦋'],여름:['🌻','🍉','🏖️'],가을:['🍁','🌾','🍠'],겨울:['⛄','❄️','🧣']}[season]);
+  if(lab==='오늘의 날씨') return `<div class="art wx">${[['☀️','맑음'],['⛅','흐림'],['🌧️','비'],['❄️','눈']].map(([e,t],i)=>`<div style="animation-delay:${i*.2}s"><span>${e}</span><b>${t}</b></div>`).join('')}</div>`;
+  if(lab==='오늘의 수업') return bub(DAYEMO[DAY].concat(['📄','✏️']));
+  if(k==='break') return `<div class="art brk"><span>☕</span><i class="steam"></i><span>🎶</span></div>`;
+  if(k==='talk') return bub(['💬'].concat(emosOf(c.h,2).length?emosOf(c.h,2):['👵','👴']));
+  if(k==='clap'){ return /배수가/.test(c.h)?bub(['👏','🔢','👏']):`<div class="art clp"><span>👏</span></div>`; }
+  if(lab==='정답을 확인해요') return bub(['📝','✅','🌟']);
+  if(/색일까요/.test(c.h)){ const e=emosOf(c.h,1); return `<div class="art">${e.length?`<span>${e[0]}</span>`:''}<span class="pal">🎨</span></div>`; }
+  if(/섞으면/.test(c.h)){ const m=c.h.match(/(빨강|파랑|노랑|흰색)과 (빨강|파랑|노랑|흰색|검은색)/); if(m){ const hx={빨강:'#E53935',파랑:'#1E88E5',노랑:'#FDD835',흰색:'#fff',검은색:'#212121'}; return `<div class="art mix"><i style="background:${hx[m[1]]}"></i><b>+</b><i style="background:${hx[m[2]]}"></i><b>=</b><i class="q">?</i></div>`; } }
+  if(/○/.test(c.h)) return bub(['🎵','📻','🎶']);
+  const e=emosOf((c.h||'')+' '+(c.p||'')+' '+(c.choices||[]).join(' '),3);
+  if(k==='shout') return bub(['📢'].concat(e.slice(0,2)));
+  if(e.length) return bub(e);
+  return bub(DAYEMO[DAY]);
+}
 /* ===== 두뇌 체조 따라 하기 그림 (2~4장면이 번갈아 움직임) ===== */
 const SK='#F3D9B1', LN='#42352B', SH='#A9C08A', AR='#B99061', RD='#D93A2B';
 function hnd(x,y,t,s){ s=s||1; const r=8*s; let a=[], L=10*s, w=4;
@@ -535,6 +587,7 @@ function cardsFor(k,mins){
     out.push({ws:i,lab:`학습지 ${i+1}번 문제`,h:w.t.replace(/<[^>]+>/g,''),say:`어르신들, 앞에 있는 종이의 ${['첫','두','세','네'][i]} 번째 문제를 봐 주세요. 화면에서 빨간색 테두리로 표시된 부분입니다. `+w.say,w:.8,a:w.a});
     if(w.a&&!w.mood) out.push({lab:'정답을 확인해요',h:w.t.replace(/<[^>]+>/g,''),a:w.a.replace('정답: ',''),say:'잘하셨습니다. 정답을 함께 확인해 볼까요? '+w.a.replace('정답: ','정답은 ')+' 입니다.',reveal:true,showA:true,w:.2});
   }
+  out.forEach(c=>{ if(!c.art&&!c.fig&&!c.icons&&c.ws==null&&!c.ppl) c.art=artFor(k,c,d,season); });
   // 시간 배분
   const tw=out.reduce((s,c)=>s+(c.w||1),0);
   out.forEach(c=>c.sec=Math.max(20,Math.round(sec*(c.w||1)/tw)));
@@ -610,7 +663,7 @@ function drawCard(){
     fitMini(i);
   } else {
     if(c.fig){ main.innerHTML=`<div class="tv-card exc"><div class="exfig">${c.fig}</div><div class="ext"><span class="lab">${c.lab}</span><h2><span class="hl">${c.h}</span></h2><p>${c.p}</p><p class="exhint">👀 그림을 보고 똑같이 따라 해요!</p></div></div><div class="cd" id="cd"></div>`; const ab0=document.getElementById('tv-ans'); if(ab0) ab0.disabled=true; updCd(); return; }
-    main.innerHTML=`<div class="tv-card"><span class="lab">${c.lab}</span><h2><span class="hl">${c.h}</span></h2>${c.p?`<p>${c.p}</p>`:''}${c.icons?`<div class="icons">${c.icons.map(n=>`<div>${svg(n)}<span>${n}</span></div>`).join('')}</div>`:''}${c.choices?`<div class="ch">${c.choices.map(x=>`<div class="${showA&&x===c.a?'ok':''}">${x}</div>`).join('')}</div>`:''}${showA&&c.a?`<div class="big-a">✅ 정답: ${c.a}</div>`:''}${c.music?'<p style="margin-top:30px;font-size:60px">🎵</p>':''}</div><div class="cd" id="cd"></div>`;
+    main.innerHTML=`<div class="tv-card${c.art?' has-art':''}"><span class="lab">${c.lab}</span>${c.art||''}<h2><span class="hl">${c.h}</span></h2>${c.p?`<p>${c.p}</p>`:''}${c.icons?`<div class="icons">${c.icons.map(n=>`<div>${svg(n)}<span>${n}</span></div>`).join('')}</div>`:''}${c.choices?`<div class="ch">${c.choices.map(x=>`<div class="${showA&&x===c.a?'ok':''}">${x}</div>`).join('')}</div>`:''}${showA&&c.a?`<div class="big-a">✅ 정답: ${c.a}${COLHEX[c.a]?`<i class="sw" style="background:${COLHEX[c.a]}"></i>`:''}</div>`:''}${c.music?'<p style="margin-top:30px;font-size:60px">🎵</p>':''}</div><div class="cd" id="cd"></div>`;
   }
   const ab=document.getElementById('tv-ans'); if(ab) ab.disabled=!c.a;
   updCd();
